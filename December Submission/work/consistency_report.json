@@ -1,0 +1,271 @@
+{
+ "files": {
+  "D1 report": "deliverables\\D1_Report\\Report_v3.docx",
+  "D2 paper": "deliverables\\D2_Paper\\paper.tex",
+  "D3 poster": "deliverables\\D3_Poster\\poster.html",
+  "D4 slides": "deliverables\\D4_PPT\\ESA_Phase3_v2.pptx",
+  "D5 runbook": "deliverables\\D5_Demo\\DEMO_RUNBOOK.md",
+  "D6 Q&A": "deliverables\\D6_QA\\QA_PREP.md"
+ },
+ "checks": [
+  {
+   "doc": "D1 report",
+   "check": "title",
+   "ok": true
+  },
+  {
+   "doc": "D1 report",
+   "check": "name Tejas S",
+   "ok": true
+  },
+  {
+   "doc": "D1 report",
+   "check": "name Tejas MS",
+   "ok": true
+  },
+  {
+   "doc": "D1 report",
+   "check": "name Tanisha Mangal",
+   "ok": true
+  },
+  {
+   "doc": "D1 report",
+   "check": "name Skanda Prabhakar",
+   "ok": true
+  },
+  {
+   "doc": "D1 report",
+   "check": "SRN PES1UG23CS649",
+   "ok": true
+  },
+  {
+   "doc": "D1 report",
+   "check": "SRN PES1UG23CS647",
+   "ok": true
+  },
+  {
+   "doc": "D1 report",
+   "check": "SRN PES1UG23CS634",
+   "ok": true
+  },
+  {
+   "doc": "D1 report",
+   "check": "SRN PES1UG23CS581",
+   "ok": true
+  },
+  {
+   "doc": "D1 report",
+   "check": "guide",
+   "ok": true
+  },
+  {
+   "doc": "D1 report",
+   "check": "LOSO accuracy",
+   "ok": true
+  },
+  {
+   "doc": "D1 report",
+   "check": "lockbox accuracy",
+   "ok": true
+  },
+  {
+   "doc": "D1 report",
+   "check": "LOSO macro F1",
+   "ok": true
+  },
+  {
+   "doc": "D2 paper",
+   "check": "title",
+   "ok": true
+  },
+  {
+   "doc": "D2 paper",
+   "check": "name Tejas S",
+   "ok": true
+  },
+  {
+   "doc": "D2 paper",
+   "check": "name Tejas MS",
+   "ok": true
+  },
+  {
+   "doc": "D2 paper",
+   "check": "name Tanisha Mangal",
+   "ok": true
+  },
+  {
+   "doc": "D2 paper",
+   "check": "name Skanda Prabhakar",
+   "ok": true
+  },
+  {
+   "doc": "D2 paper",
+   "check": "guide",
+   "ok": true
+  },
+  {
+   "doc": "D2 paper",
+   "check": "LOSO accuracy",
+   "ok": true
+  },
+  {
+   "doc": "D2 paper",
+   "check": "lockbox accuracy",
+   "ok": true
+  },
+  {
+   "doc": "D3 poster",
+   "check": "title",
+   "ok": true
+  },
+  {
+   "doc": "D3 poster",
+   "check": "name Tejas S",
+   "ok": true
+  },
+  {
+   "doc": "D3 poster",
+   "check": "name Tejas MS",
+   "ok": true
+  },
+  {
+   "doc": "D3 poster",
+   "check": "name Tanisha Mangal",
+   "ok": true
+  },
+  {
+   "doc": "D3 poster",
+   "check": "name Skanda Prabhakar",
+   "ok": true
+  },
+  {
+   "doc": "D3 poster",
+   "check": "SRN PES1UG23CS649",
+   "ok": true
+  },
+  {
+   "doc": "D3 poster",
+   "check": "SRN PES1UG23CS647",
+   "ok": true
+  },
+  {
+   "doc": "D3 poster",
+   "check": "SRN PES1UG23CS634",
+   "ok": true
+  },
+  {
+   "doc": "D3 poster",
+   "check": "SRN PES1UG23CS581",
+   "ok": true
+  },
+  {
+   "doc": "D3 poster",
+   "check": "guide",
+   "ok": true
+  },
+  {
+   "doc": "D3 poster",
+   "check": "LOSO accuracy",
+   "ok": true
+  },
+  {
+   "doc": "D3 poster",
+   "check": "lockbox accuracy",
+   "ok": true
+  },
+  {
+   "doc": "D3 poster",
+   "check": "LOSO macro F1",
+   "ok": true
+  },
+  {
+   "doc": "D4 slides",
+   "check": "title",
+   "ok": true
+  },
+  {
+   "doc": "D4 slides",
+   "check": "name Tejas S",
+   "ok": true
+  },
+  {
+   "doc": "D4 slides",
+   "check": "name Tejas MS",
+   "ok": true
+  },
+  {
+   "doc": "D4 slides",
+   "check": "name Tanisha Mangal",
+   "ok": true
+  },
+  {
+   "doc": "D4 slides",
+   "check": "name Skanda Prabhakar",
+   "ok": true
+  },
+  {
+   "doc": "D4 slides",
+   "check": "guide",
+   "ok": true
+  },
+  {
+   "doc": "D4 slides",
+   "check": "LOSO accuracy",
+   "ok": true
+  },
+  {
+   "doc": "D4 slides",
+   "check": "lockbox accuracy",
+   "ok": true
+  },
+  {
+   "doc": "D4 slides",
+   "check": "LOSO macro F1",
+   "ok": true
+  },
+  {
+   "doc": "D6 Q&A",
+   "check": "title",
+   "ok": true
+  },
+  {
+   "doc": "D6 Q&A",
+   "check": "guide",
+   "ok": true
+  },
+  {
+   "doc": "D6 Q&A",
+   "check": "LOSO accuracy",
+   "ok": true
+  },
+  {
+   "doc": "D6 Q&A",
+   "check": "lockbox accuracy",
+   "ok": true
+  }
+ ],
+ "failures": [],
+ "placeholder_sweep": {
+  "D1 report": {
+   "todo_items": []
+  },
+  "D2 paper": {
+   "TODO": 1,
+   "todo_items": [
+    "TODO:} #1}}"
+   ]
+  },
+  "D3 poster": {
+   "todo_items": []
+  },
+  "D4 slides": {
+   "todo_items": []
+  },
+  "D5 runbook": {
+   "todo_items": []
+  },
+  "D6 Q&A": {
+   "todo_items": []
+  }
+ }
+}

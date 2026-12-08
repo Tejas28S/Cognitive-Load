@@ -15,16 +15,16 @@
   --rail-w: 236px;
   --panel-r: 16px;
   --tile-r: 13px;
-  --gap: 16px;
+  --gap: 22px;
 
   width: 100%;
   max-width: 1400px;
   margin: 0 auto;
-  padding: 26px 24px 88px;
+  padding: 40px 28px 110px;
   flex: 1;
   display: grid;
   grid-template-columns: var(--rail-w) minmax(0, 1fr);
-  gap: 22px;
+  gap: 36px;
   align-items: start;
 }
 
@@ -140,7 +140,7 @@
 .dash-main {
   min-width: 0;
   display: grid;
-  gap: 26px;
+  gap: 64px;
 }
 
 .dash-head {
@@ -186,17 +186,18 @@
 /* -- Panels -------------------------------------------------------------- */
 .dash-band {
   display: grid;
-  gap: 12px;
+  gap: 20px;
   scroll-margin-top: 84px;
 }
 .dash-band-head h2 {
   margin: 0;
-  font-size: 1.18rem;
+  font-size: 1.4rem;
   font-family: var(--font-display);
 }
 .dash-band-head p {
-  margin: 4px 0 0;
-  font-size: 0.9rem;
+  margin: 8px 0 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
   max-width: 78ch;
 }
 
@@ -204,7 +205,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--panel-r);
-  padding: 20px;
+  padding: 28px;
   min-width: 0;
 }
 .dash-panel > h3 {
@@ -215,17 +216,17 @@
   letter-spacing: -0.005em;
 }
 .dash-panel > .sub {
-  margin: 4px 0 16px;
-  font-size: 0.83rem;
+  margin: 6px 0 22px;
+  font-size: 0.9rem;
   color: var(--ink-3);
   line-height: 1.5;
   max-width: 72ch;
 }
 .dash-panel > .foot {
-  margin: 14px 0 0;
-  padding-top: 12px;
+  margin: 20px 0 0;
+  padding-top: 16px;
   border-top: 1px solid var(--border);
-  font-size: 0.79rem;
+  font-size: 0.86rem;
   color: var(--ink-3);
   line-height: 1.55;
 }
@@ -260,7 +261,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--tile-r);
-  padding: 16px 18px 15px;
+  padding: 20px 22px 18px;
   min-width: 0;
 }
 .dash-tile .k {
@@ -433,7 +434,7 @@
 }
 
 /* -- Verdict pills (the decision ledger) --------------------------------- */
-.verdict {
+.ledger-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -443,26 +444,26 @@
   font-weight: 600;
   white-space: nowrap;
 }
-.verdict::before {
+.ledger-pill::before {
   content: "";
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background: currentColor;
 }
-.verdict.served {
+.ledger-pill.served {
   background: rgba(15, 118, 110, 0.1);
   color: var(--ok);
 }
-.verdict.rejected {
+.ledger-pill.rejected {
   background: rgba(185, 28, 28, 0.09);
   color: var(--stop);
 }
-.verdict.held {
+.ledger-pill.held {
   background: rgba(180, 83, 9, 0.1);
   color: var(--warn);
 }
-.verdict.off {
+.ledger-pill.off {
   background: var(--paper-edge);
   color: var(--ink-3);
 }

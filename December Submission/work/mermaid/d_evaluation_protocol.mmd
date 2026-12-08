@@ -1,0 +1,12 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"15px","primaryColor":"#e8f1fc","primaryBorderColor":"#257de0","primaryTextColor":"#191919","lineColor":"#4d4d4d","secondaryColor":"#fdeee5","tertiaryColor":"#f5f5f5","clusterBkg":"#fafafa","clusterBorder":"#9c9c9c","actorBkg":"#e8f1fc","actorBorder":"#257de0","noteBkgColor":"#fff7e0","noteBorderColor":"#f2a600"}}}%%
+flowchart TB
+  S["26 subjects"] --> SPLIT{"Fixed, seeded split"}
+  SPLIT --> DEV["Development pool<br/>18 subjects"]
+  SPLIT --> LB["Lockbox<br/>8 subjects<br/>(6, 8, 16, 18, 19, 21, 22, 26)"]
+  DEV --> CAMP["18-fold LOSO per candidate<br/>42 arms, paired vs baseline<br/>accept only if gain > 1 SE (0.0184)"]
+  CAMP --> AUD{"Leakage audit<br/>before every fold"}
+  AUD -- "fail" --> STOP["LeakageError:<br/>run aborted, no score produced"]
+  AUD -- "pass" --> SEL["Selected configuration<br/>(baseline retained)"]
+  SEL --> L26["Headline: 26-fold LOSO<br/>all subjects"]
+  SEL --> LBX["Lockbox: evaluated once,<br/>never used for selection"]
+  LB --> LBX

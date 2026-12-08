@@ -1,0 +1,2611 @@
+{
+ "generated_on": "2026-12-06",
+ "facts": [
+  {
+   "id": "served.loso_acc",
+   "metric": "loso_acc",
+   "value": 0.6309,
+   "source": "serving/frontend_data/metrics.json (mirrors RESULTS_BINARY_IMPROVEMENT.md, run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.loso_acc_std",
+   "metric": "loso_acc_std",
+   "value": 0.101,
+   "source": "serving/frontend_data/metrics.json (mirrors RESULTS_BINARY_IMPROVEMENT.md, run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.loso_f1",
+   "metric": "loso_f1",
+   "value": 0.6255,
+   "source": "serving/frontend_data/metrics.json (mirrors RESULTS_BINARY_IMPROVEMENT.md, run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.loso_f1_std",
+   "metric": "loso_f1_std",
+   "value": 0.104,
+   "source": "serving/frontend_data/metrics.json (mirrors RESULTS_BINARY_IMPROVEMENT.md, run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.loso_auc",
+   "metric": "loso_auc",
+   "value": 0.6775,
+   "source": "serving/frontend_data/metrics.json (mirrors RESULTS_BINARY_IMPROVEMENT.md, run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.loso_auc_std",
+   "metric": "loso_auc_std",
+   "value": 0.129,
+   "source": "serving/frontend_data/metrics.json (mirrors RESULTS_BINARY_IMPROVEMENT.md, run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.lockbox_acc",
+   "metric": "lockbox_acc",
+   "value": 0.6371,
+   "source": "serving/frontend_data/metrics.json (mirrors RESULTS_BINARY_IMPROVEMENT.md, run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.lockbox_acc_std",
+   "metric": "lockbox_acc_std",
+   "value": 0.085,
+   "source": "serving/frontend_data/metrics.json (mirrors RESULTS_BINARY_IMPROVEMENT.md, run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.lockbox_f1",
+   "metric": "lockbox_f1",
+   "value": 0.6275,
+   "source": "serving/frontend_data/metrics.json (mirrors RESULTS_BINARY_IMPROVEMENT.md, run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.lockbox_f1_std",
+   "metric": "lockbox_f1_std",
+   "value": 0.093,
+   "source": "serving/frontend_data/metrics.json (mirrors RESULTS_BINARY_IMPROVEMENT.md, run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.lockbox_auc",
+   "metric": "lockbox_auc",
+   "value": 0.6888,
+   "source": "serving/frontend_data/metrics.json (mirrors RESULTS_BINARY_IMPROVEMENT.md, run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.lockbox_auc_std",
+   "metric": "lockbox_auc_std",
+   "value": 0.111,
+   "source": "serving/frontend_data/metrics.json (mirrors RESULTS_BINARY_IMPROVEMENT.md, run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.recall_low",
+   "metric": "recall_low",
+   "value": 0.6823,
+   "source": "serving/frontend_data/metrics.json (mirrors RESULTS_BINARY_IMPROVEMENT.md, run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.recall_high",
+   "metric": "recall_high",
+   "value": 0.5795,
+   "source": "serving/frontend_data/metrics.json (mirrors RESULTS_BINARY_IMPROVEMENT.md, run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.precision_low",
+   "metric": "precision_low",
+   "value": 0.6187,
+   "source": "serving/frontend_data/metrics.json (mirrors RESULTS_BINARY_IMPROVEMENT.md, run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.precision_high",
+   "metric": "precision_high",
+   "value": 0.6459,
+   "source": "serving/frontend_data/metrics.json (mirrors RESULTS_BINARY_IMPROVEMENT.md, run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.f1_low",
+   "metric": "f1_low",
+   "value": 0.6489,
+   "source": "serving/frontend_data/metrics.json (mirrors RESULTS_BINARY_IMPROVEMENT.md, run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.f1_high",
+   "metric": "f1_high",
+   "value": 0.6109,
+   "source": "serving/frontend_data/metrics.json (mirrors RESULTS_BINARY_IMPROVEMENT.md, run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.confusion_matrix",
+   "metric": "pooled LOSO confusion matrix [[TL->L, TL->H],[TH->L, TH->H]]",
+   "value": [
+    [
+     1561,
+     727
+    ],
+    [
+     962,
+     1326
+    ]
+   ],
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.n_windows",
+   "metric": "LOSO pooled held-out windows",
+   "value": 4576,
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.vs_chance_wilcoxon_p",
+   "metric": "one-sided Wilcoxon, per-subject LOSO accuracy > 0.5 (26 subjects)",
+   "value": 2.8124753513560186e-05,
+   "source": "computed from per-subject table",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.n_subjects_above_60",
+   "metric": "subjects with LOSO accuracy >= 0.60",
+   "value": 17,
+   "source": "computed from per-subject table",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.per_subject_best",
+   "metric": "best subject accuracy",
+   "value": 0.807,
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.per_subject_worst",
+   "metric": "worst subject accuracy",
+   "value": 0.449,
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.per_subject_f1_range",
+   "metric": "per-subject macro-F1 range",
+   "value": [
+    0.431,
+    0.807
+   ],
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.n_subjects_below_chance",
+   "metric": "subjects with accuracy < 0.5",
+   "value": 4,
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "counted from per-subject table",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.per_subject_acc_mean_check",
+   "metric": "mean of per-subject accuracies (should equal LOSO acc)",
+   "value": 0.6309,
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "recomputed",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.gap_train_f1",
+   "metric": "train macro F1 at selected epoch",
+   "value": 0.8001,
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.gap_val_f1",
+   "metric": "validation macro F1",
+   "value": 0.636,
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.gap_heldout_f1",
+   "metric": "held-out macro F1",
+   "value": 0.6255,
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.gap_train_minus_heldout",
+   "metric": "train - held-out macro F1",
+   "value": 0.1746,
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.mean_best_epoch",
+   "metric": "mean best epoch",
+   "value": 14.5,
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "served.n_params",
+   "metric": "served model parameters",
+   "value": 245594,
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "dev.baseline_f1",
+   "metric": "dev-LOSO (18 subj) baseline macro F1",
+   "value": 0.6451,
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "dev.baseline_acc",
+   "metric": "dev-LOSO (18 subj) baseline accuracy",
+   "value": 0.6537,
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "dev.one_se_bar",
+   "metric": "one-standard-error acceptance bar (macro F1)",
+   "value": 0.0184,
+   "source": "capstone/capstone/paper/evidence_audit.md E07 (SD/sqrt(18))",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "campaign.n_arms",
+   "metric": "number of arms in the primary leaderboard (incl. baseline)",
+   "value": 42,
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "counted",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "campaign.n_beat_bar",
+   "metric": "arms beating baseline by > 1 SE (0.0184)",
+   "value": 0,
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "counted",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "ablation.S10_no_hbr",
+   "metric": "S10_no_hbr: dev macro F1 / delta / p",
+   "value": {
+    "f1": 0.5781,
+    "delta": -0.067,
+    "p": 0.014,
+    "params": 200666,
+    "gap": 0.086,
+    "note": "HbO only (drop HbR)"
+   },
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "ablation.S10_no_subject_norm",
+   "metric": "S10_no_subject_norm: dev macro F1 / delta / p",
+   "value": {
+    "f1": 0.5698,
+    "delta": -0.075,
+    "p": 0.014,
+    "params": 245594,
+    "gap": 0.125,
+    "note": "no per-subject normalization"
+   },
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "ablation.S6_mlp_concat",
+   "metric": "S6_mlp_concat: dev macro F1 / delta / p",
+   "value": {
+    "f1": 0.6294,
+    "delta": -0.016,
+    "p": 0.23,
+    "params": 236282,
+    "gap": 0.157,
+    "note": "MLP encoders, concat fusion (attention ablation)"
+   },
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "ablation.S9_dann01",
+   "metric": "S9_dann01: dev macro F1 / delta / p",
+   "value": {
+    "f1": 0.6182,
+    "delta": -0.027,
+    "p": 0.104,
+    "params": 245594,
+    "gap": 0.16,
+    "note": "DANN lambda 0.1"
+   },
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "ablation.S9_dann05",
+   "metric": "S9_dann05: dev macro F1 / delta / p",
+   "value": {
+    "f1": 0.5968,
+    "delta": -0.048,
+    "p": 0.014,
+    "params": 245594,
+    "gap": 0.156,
+    "note": "DANN lambda 0.5"
+   },
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "ablation.S9_dann10",
+   "metric": "S9_dann10: dev macro F1 / delta / p",
+   "value": {
+    "f1": 0.5778,
+    "delta": -0.067,
+    "p": 0.012,
+    "params": 245594,
+    "gap": 0.125,
+    "note": "DANN lambda 1.0"
+   },
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "ablation.S6_cnn",
+   "metric": "S6_cnn: dev macro F1 / delta / p",
+   "value": {
+    "f1": 0.4786,
+    "delta": -0.166,
+    "p": 0.0,
+    "params": 54842,
+    "gap": 0.026,
+    "note": "1D CNN over channel axis, concat fusion"
+   },
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "ablation.S6_cnn_res",
+   "metric": "S6_cnn_res: dev macro F1 / delta / p",
+   "value": {
+    "f1": 0.555,
+    "delta": -0.09,
+    "p": 0.002,
+    "params": 107962,
+    "gap": 0.026,
+    "note": "CNN + residual blocks, concat fusion"
+   },
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "ablation.S6_cnn_res_attn",
+   "metric": "S6_cnn_res_attn: dev macro F1 / delta / p",
+   "value": {
+    "f1": 0.5467,
+    "delta": -0.098,
+    "p": 0.001,
+    "params": 117274,
+    "gap": 0.035,
+    "note": "CNN + residual + attention fusion"
+   },
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "ablation.S5_proj32_enc32",
+   "metric": "S5_proj32_enc32: dev macro F1 / delta / p",
+   "value": {
+    "f1": 0.6466,
+    "delta": 0.002,
+    "p": 0.929,
+    "params": 66114,
+    "gap": 0.152,
+    "note": "narrow: proj 32 / enc 32 / head [32]"
+   },
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "ablation.S5_proj192",
+   "metric": "S5_proj192: dev macro F1 / delta / p",
+   "value": {
+    "f1": 0.6611,
+    "delta": 0.016,
+    "p": 0.309,
+    "params": 620570,
+    "gap": 0.146,
+    "note": "projection width 192"
+   },
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "ablation.S4_drop_high",
+   "metric": "S4_drop_high: dev macro F1 / delta / p",
+   "value": {
+    "f1": 0.5083,
+    "delta": -0.137,
+    "p": 0.0,
+    "params": 245594,
+    "gap": 0.04,
+    "note": "dropout 0.6 / 0.7"
+   },
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "ablation.S10_stride1s",
+   "metric": "S10_stride1s: dev macro F1 / delta / p",
+   "value": {
+    "f1": 0.6566,
+    "delta": 0.011,
+    "p": 0.461,
+    "params": 245594,
+    "gap": 0.217,
+    "note": "dense windows: 10s / 1s stride (4.6x rows)"
+   },
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "ablation.S10_calibration_norm",
+   "metric": "S10_calibration_norm: dev macro F1 / delta / p",
+   "value": {
+    "f1": 0.6049,
+    "delta": -0.04,
+    "p": 0.156,
+    "params": 245594,
+    "gap": 0.185,
+    "note": "per-subject norm from 30 calibration windows only"
+   },
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "ablation.S7_md_eeg_only",
+   "metric": "S7_md_eeg_only: dev macro F1 / delta / p",
+   "value": {
+    "f1": 0.615,
+    "delta": -0.03,
+    "p": 0.172,
+    "params": 245594,
+    "gap": 0.175,
+    "note": "drop EEG more often (0.3 / 0.1)"
+   },
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "campaign.total_configs",
+   "metric": "configurations across 3 campaigns (42 + 15 + 1)",
+   "value": 58,
+   "source": "PROJECT_STATUS.md",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "rerun.BASELINE_loso26.acc",
+   "metric": "BASELINE_loso26 accuracy (mean over subjects)",
+   "value": 0.6366,
+   "source": "outputs/runs/run_20260823_173425_b133/experiments/BASELINE_loso26/predictions.csv",
+   "method": "recomputed from predictions",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "rerun.BASELINE_loso26.f1",
+   "metric": "BASELINE_loso26 macro F1 (mean over subjects)",
+   "value": 0.6317,
+   "source": "outputs/runs/run_20260823_173425_b133/experiments/BASELINE_loso26/predictions.csv",
+   "method": "recomputed from predictions",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "rerun.BASELINE_lockbox.acc",
+   "metric": "BASELINE_lockbox accuracy (mean over subjects)",
+   "value": 0.6449,
+   "source": "outputs/runs/run_20260823_173425_b133/experiments/BASELINE_lockbox/predictions.csv",
+   "method": "recomputed from predictions",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "rerun.BASELINE_lockbox.f1",
+   "metric": "BASELINE_lockbox macro F1 (mean over subjects)",
+   "value": 0.6393,
+   "source": "outputs/runs/run_20260823_173425_b133/experiments/BASELINE_lockbox/predictions.csv",
+   "method": "recomputed from predictions",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "rerun.CANDIDATE_loso26.acc",
+   "metric": "CANDIDATE_loso26 accuracy (mean over subjects)",
+   "value": 0.6333,
+   "source": "outputs/runs/run_20260823_173425_b133/experiments/CANDIDATE_loso26/predictions.csv",
+   "method": "recomputed from predictions",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "rerun.CANDIDATE_loso26.f1",
+   "metric": "CANDIDATE_loso26 macro F1 (mean over subjects)",
+   "value": 0.6271,
+   "source": "outputs/runs/run_20260823_173425_b133/experiments/CANDIDATE_loso26/predictions.csv",
+   "method": "recomputed from predictions",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "rerun.CANDIDATE_lockbox.acc",
+   "metric": "CANDIDATE_lockbox accuracy (mean over subjects)",
+   "value": 0.6271,
+   "source": "outputs/runs/run_20260823_173425_b133/experiments/CANDIDATE_lockbox/predictions.csv",
+   "method": "recomputed from predictions",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "rerun.CANDIDATE_lockbox.f1",
+   "metric": "CANDIDATE_lockbox macro F1 (mean over subjects)",
+   "value": 0.6172,
+   "source": "outputs/runs/run_20260823_173425_b133/experiments/CANDIDATE_lockbox/predictions.csv",
+   "method": "recomputed from predictions",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "rerun.D2_vs_base_loso26_wilcoxon_p",
+   "metric": "D2 vs baseline (loso26) paired Wilcoxon p on accuracy",
+   "value": 0.706,
+   "source": "outputs/runs/run_20260823_173425_b133",
+   "method": "recomputed",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "rerun.D2_vs_base_lockbox_wilcoxon_p",
+   "metric": "D2 vs baseline (lockbox) paired Wilcoxon p on accuracy",
+   "value": 0.312,
+   "source": "outputs/runs/run_20260823_173425_b133",
+   "method": "recomputed",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "shap.fnirs_share",
+   "metric": "SHAP share fNIRS",
+   "value": 0.9454,
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "shap.eeg_share",
+   "metric": "SHAP share EEG",
+   "value": 0.0546,
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "shap.hbr_share",
+   "metric": "SHAP share HbR",
+   "value": 0.4875,
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "shap.hbo_share",
+   "metric": "SHAP share HbO",
+   "value": 0.4579,
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "attention.eeg_share",
+   "metric": "attention-gate mean share EEG (served model)",
+   "value": 0.4108,
+   "source": "serving/frontend_data/attention.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "attention.fnirs_share",
+   "metric": "attention-gate mean share fNIRS (served model)",
+   "value": 0.5892,
+   "source": "serving/frontend_data/attention.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "probe.raw",
+   "metric": "subject-identity probe accuracy, raw features",
+   "value": 0.013,
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "probe.baseline",
+   "metric": "subject-identity probe accuracy, baseline embedding",
+   "value": 0.214,
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "probe.dann",
+   "metric": "subject-identity probe accuracy, DANN embedding",
+   "value": 0.217,
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "probe.chance",
+   "metric": "probe chance (1/8 subjects)",
+   "value": 0.125,
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "legacy3.loso_hybrid_acc",
+   "metric": "3-class LOSO hybrid accuracy",
+   "value": 0.3982,
+   "source": "serving_3class/frontend_data/metrics.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "legacy3.loso_hybrid_f1",
+   "metric": "3-class LOSO hybrid macro F1",
+   "value": 0.3642,
+   "source": "serving_3class/frontend_data/metrics.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "legacy3.hbr_ablation",
+   "metric": "3-class hybrid: HbO+HbR (936) vs HbO (468) macro F1, paired",
+   "value": {
+    "f1_936": 0.4508,
+    "f1_468": 0.3642,
+    "wilcoxon_p": 0.002
+   },
+   "source": "outputs/hbr_ablation.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "legacy3.norm_vs_nonorm",
+   "metric": "3-class: per-subject normalised vs not, macro F1 paired Wilcoxon",
+   "value": {
+    "diff": 0.0801,
+    "p": 0.0039,
+    "n": 26
+   },
+   "source": "outputs/significance_tests.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "protocol.P1_pooled_window_shuffled",
+   "metric": "P1_pooled_window_shuffled accuracy (linear / hybrid mean over seeds)",
+   "value": {
+    "linear": 0.6785444947209653,
+    "hybrid_mean": 0.9729135243841126,
+    "hybrid_seed_std": 0.008986007896050922
+   },
+   "source": "December Submission/facts/protocol_study/protocol_study.json",
+   "method": "computed by scripts/protocol_leakage_study.py",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "protocol.P2_pooled_trial_grouped",
+   "metric": "P2_pooled_trial_grouped accuracy (linear / hybrid mean over seeds)",
+   "value": {
+    "linear": 0.6508295625942685,
+    "hybrid_mean": 0.6510966566113625,
+    "hybrid_seed_std": 0.006457447989235027
+   },
+   "source": "December Submission/facts/protocol_study/protocol_study.json",
+   "method": "computed by scripts/protocol_leakage_study.py",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "protocol.P3_within_window_shuffled",
+   "metric": "P3_within_window_shuffled accuracy (linear / hybrid mean over seeds)",
+   "value": {
+    "linear": 0.9329279788838611,
+    "hybrid_mean": 0.9649949723479135,
+    "hybrid_seed_std": 0.010451621009970104
+   },
+   "source": "December Submission/facts/protocol_study/protocol_study.json",
+   "method": "computed by scripts/protocol_leakage_study.py",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "protocol.P4_within_trial_grouped",
+   "metric": "P4_within_trial_grouped accuracy (linear / hybrid mean over seeds)",
+   "value": {
+    "linear": 0.6080316742081449,
+    "hybrid_mean": 0.6047479889391655,
+    "hybrid_seed_std": 0.014411391318622067
+   },
+   "source": "December Submission/facts/protocol_study/protocol_study.json",
+   "method": "computed by scripts/protocol_leakage_study.py",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "protocol.P5_loso",
+   "metric": "P5_loso accuracy (linear / hybrid mean over seeds)",
+   "value": {
+    "linear": 0.6216534690799397,
+    "hybrid_mean": 0.6415598290598291,
+    "hybrid_seed_std": 0.001091575772541584
+   },
+   "source": "December Submission/facts/protocol_study/protocol_study.json",
+   "method": "computed by scripts/protocol_leakage_study.py",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "protocol.tests",
+   "metric": "paired Wilcoxon tests over 26 subjects per model",
+   "value": {
+    "linear": {
+     "P3_vs_P4_wilcoxon_p": 8.291147751986402e-06,
+     "P3_minus_P4": 0.32489630467571645,
+     "P4_vs_P5_wilcoxon_p": 0.5676447557704574,
+     "P4_minus_P5": -0.013621794871794858
+    },
+    "hybrid_s42": {
+     "P3_vs_P4_wilcoxon_p": 2.9802322387695312e-08,
+     "P3_minus_P4": 0.36538461538461536,
+     "P4_vs_P5_wilcoxon_p": 0.01880330955160002,
+     "P4_minus_P5": -0.05462858220211163
+    },
+    "hybrid_s7": {
+     "P3_vs_P4_wilcoxon_p": 8.28420092423266e-06,
+     "P3_minus_P4": 0.3618495475113122,
+     "P4_vs_P5_wilcoxon_p": 0.11648222804069519,
+     "P4_minus_P5": -0.029128959276018107
+    },
+    "hybrid_s123": {
+     "P3_vs_P4_wilcoxon_p": 8.291147751986402e-06,
+     "P3_minus_P4": 0.3535067873303168,
+     "P4_vs_P5_wilcoxon_p": 0.26922175002741777,
+     "P4_minus_P5": -0.02667797888386123
+    }
+   },
+   "source": "December Submission/facts/protocol_study/protocol_study.json",
+   "method": "computed",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "protocol.info",
+   "metric": "dataset geometry for the study",
+   "value": {
+    "n_windows": 21216,
+    "n_subjects": 26,
+    "n_trials": 416,
+    "n_features": 1476,
+    "n_eeg": 540,
+    "n_fnirs": 936,
+    "windows_per_trial": 51,
+    "window_sec": 10.0,
+    "stride_sec": 1.0,
+    "device": "cuda",
+    "seeds_hybrid": [
+     42,
+     7,
+     123
+    ],
+    "merge": {
+     "parts": [
+      "protocol_study_part1_s42.json",
+      "../protocol_study_part2/protocol_study.json"
+     ],
+     "linear_rerun_max_abs_diff": 0.0
+    }
+   },
+   "source": "December Submission/facts/protocol_study/protocol_study.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "protocol.train.P1_pooled_window_shuffled",
+   "metric": "P1_pooled_window_shuffled mean training accuracy",
+   "value": {
+    "linear": 0.6806891146061804,
+    "hybrid_mean": 0.9879297230085665
+   },
+   "source": "December Submission/facts/protocol_study/protocol_study.json",
+   "method": "computed",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "protocol.train.P2_pooled_trial_grouped",
+   "metric": "P2_pooled_trial_grouped mean training accuracy",
+   "value": {
+    "linear": 0.6954653803342676,
+    "hybrid_mean": 0.9925072840381132
+   },
+   "source": "December Submission/facts/protocol_study/protocol_study.json",
+   "method": "computed",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "protocol.train.P3_within_window_shuffled",
+   "metric": "P3_within_window_shuffled mean training accuracy",
+   "value": {
+    "linear": 0.9461249925020253,
+    "hybrid_mean": 0.9770284580960179
+   },
+   "source": "December Submission/facts/protocol_study/protocol_study.json",
+   "method": "computed",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "protocol.train.P4_within_trial_grouped",
+   "metric": "P4_within_trial_grouped mean training accuracy",
+   "value": {
+    "linear": 0.9668174962292609,
+    "hybrid_mean": 0.9957998156527568
+   },
+   "source": "December Submission/facts/protocol_study/protocol_study.json",
+   "method": "computed",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "protocol.train.P5_loso",
+   "metric": "P5_loso mean training accuracy",
+   "value": {
+    "linear": 0.6883710407239819,
+    "hybrid_mean": 0.9925094268476622
+   },
+   "source": "December Submission/facts/protocol_study/protocol_study.json",
+   "method": "computed",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "protocol.maxp.P3_vs_P4",
+   "metric": "largest Wilcoxon p over linear + all hybrid seeds, P3_vs_P4",
+   "value": 8.291147751986402e-06,
+   "source": "December Submission/facts/protocol_study/protocol_study.json",
+   "method": "computed",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "protocol.diff.P3_vs_P4",
+   "metric": "mean per-subject difference P3_vs_P4 (linear, hybrid mean over seeds)",
+   "value": {
+    "linear": 0.32489630467571645,
+    "hybrid_mean": 0.3602469834087481
+   },
+   "source": "December Submission/facts/protocol_study/protocol_study.json",
+   "method": "computed",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "protocol.maxp.P4_vs_P5",
+   "metric": "largest Wilcoxon p over linear + all hybrid seeds, P4_vs_P5",
+   "value": 0.5676447557704574,
+   "source": "December Submission/facts/protocol_study/protocol_study.json",
+   "method": "computed",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "protocol.diff.P4_vs_P5",
+   "metric": "mean per-subject difference P4_vs_P5 (linear, hybrid mean over seeds)",
+   "value": {
+    "linear": -0.013621794871794858,
+    "hybrid_mean": -0.03681184012066365
+   },
+   "source": "December Submission/facts/protocol_study/protocol_study.json",
+   "method": "computed",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "protocol.n_hybrid_seeds",
+   "metric": "hybrid seeds",
+   "value": 3,
+   "source": "December Submission/facts/protocol_study/protocol_study.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "xd.n_features",
+   "metric": "Common Montage Space features (252 EEG + 26 fNIRS)",
+   "value": 278,
+   "source": "outputs/cross_dataset/build_log.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "xd.n_eeg_electrodes",
+   "metric": "shared EEG electrodes",
+   "value": 14,
+   "source": "outputs/cross_dataset/build_log.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "xd.tub_rows",
+   "metric": "TU Berlin CMS windows",
+   "value": 3276,
+   "source": "outputs/cross_dataset/build_log.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "xd.stroop_rows",
+   "metric": "Stroop CMS windows",
+   "value": 339,
+   "source": "outputs/cross_dataset/build_log.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "xd.stroop_subjects",
+   "metric": "Stroop subjects aligned and tested",
+   "value": 17,
+   "source": "outputs/cross_dataset/build_log.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "xd.clock_first_min",
+   "metric": "TU Berlin: NIRS minus EEG marker time at the first session, minimum over subjects (s)",
+   "value": 12.048,
+   "source": "outputs/cross_dataset/build_log.json",
+   "method": "computed",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "xd.clock_first_max",
+   "metric": "TU Berlin: NIRS minus EEG marker time at the first session, maximum over subjects (s)",
+   "value": 23.952,
+   "source": "outputs/cross_dataset/build_log.json",
+   "method": "computed",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "xd.clock_max",
+   "metric": "TU Berlin: largest NIRS minus EEG marker time within a recording (s)",
+   "value": 120.249,
+   "source": "outputs/cross_dataset/build_log.json",
+   "method": "computed",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "xd.stroop_excluded",
+   "metric": "Stroop subjects excluded (alignment could not be established)",
+   "value": 4,
+   "source": "outputs/cross_dataset/build_log.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "xd.tub_loso_acc",
+   "metric": "CMS network TU Berlin LOSO accuracy (mean over 3 seeds)",
+   "value": 0.6666666666666666,
+   "source": "outputs/cross_dataset/tub_loso.json",
+   "method": "computed by cross_dataset/train_cms.py",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "xd.tub_loso_auc",
+   "metric": "CMS network TU Berlin LOSO AUC (mean over 3 seeds)",
+   "value": 0.7227681195935164,
+   "source": "outputs/cross_dataset/tub_loso.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "xd.tub_loso_lda",
+   "metric": "shrinkage LDA TU Berlin LOSO accuracy (CMS)",
+   "value": 0.6804029304029304,
+   "source": "outputs/cross_dataset/tub_loso.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "xd.zs_acc",
+   "metric": "Stroop zero-shot pooled accuracy (served CMS model)",
+   "value": 0.504424778761062,
+   "source": "outputs/cross_dataset/stroop_zero_shot.json",
+   "method": "computed by cross_dataset/eval_stroop.py",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "xd.zs_auc",
+   "metric": "Stroop zero-shot pooled AUC (served CMS model)",
+   "value": 0.5004524886877828,
+   "source": "outputs/cross_dataset/stroop_zero_shot.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "xd.zs_binom_p",
+   "metric": "binomial p, pooled windows vs chance",
+   "value": 0.4567604396748942,
+   "source": "outputs/cross_dataset/stroop_zero_shot.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "xd.zs_subj_mean",
+   "metric": "Stroop zero-shot mean per-subject accuracy",
+   "value": 0.5035603715170279,
+   "source": "outputs/cross_dataset/stroop_zero_shot.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "xd.zs_subj_std",
+   "metric": "Stroop zero-shot per-subject accuracy SD",
+   "value": 0.1301632431025672,
+   "source": "outputs/cross_dataset/stroop_zero_shot.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "xd.zs_wilcoxon_p",
+   "metric": "Wilcoxon one-sided p, per-subject accuracy vs 0.5",
+   "value": 0.273950154035839,
+   "source": "outputs/cross_dataset/stroop_zero_shot.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "xd.zs_above",
+   "metric": "Stroop subjects above chance",
+   "value": 7,
+   "source": "outputs/cross_dataset/stroop_zero_shot.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "xd.zs_ens_acc",
+   "metric": "Stroop zero-shot pooled accuracy (3-seed average)",
+   "value": 0.5162241887905604,
+   "source": "outputs/cross_dataset/stroop_zero_shot.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "xd.zs_lda_acc",
+   "metric": "Stroop zero-shot pooled accuracy (LDA)",
+   "value": 0.49852507374631266,
+   "source": "outputs/cross_dataset/stroop_zero_shot.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "xd.zs_doc_acc",
+   "metric": "pooled accuracy against the documented block order (sensitivity)",
+   "value": 0.4808259587020649,
+   "source": "outputs/cross_dataset/stroop_zero_shot.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "xd.ws_net",
+   "metric": "within-Stroop LOSO reference accuracy (network)",
+   "value": 0.4899380804953561,
+   "source": "outputs/cross_dataset/stroop_zero_shot.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "xd.ws_lda",
+   "metric": "within-Stroop LOSO reference accuracy (LDA)",
+   "value": 0.6340557275541796,
+   "source": "outputs/cross_dataset/stroop_zero_shot.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "demo.all_passed",
+   "metric": "smoke test: all checks passed",
+   "value": true,
+   "source": "December Submission/facts/demo_check.json",
+   "method": "scripts/demo_check.py",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "demo.health",
+   "metric": "health endpoint",
+   "value": "ok",
+   "source": "December Submission/facts/demo_check.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "demo.n_checks",
+   "metric": "smoke-test checks",
+   "value": 11,
+   "source": "December Submission/facts/demo_check.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "demo.predict_ms_median",
+   "metric": "median /api/predict latency (ms, CPU)",
+   "value": 5.9,
+   "source": "December Submission/facts/demo_check.json",
+   "method": "measured",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "demo.predict_ms_p95",
+   "metric": "95th percentile /api/predict latency (ms)",
+   "value": 25.2,
+   "source": "December Submission/facts/demo_check.json",
+   "method": "measured",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "demo.n_requests",
+   "metric": "latency sample size",
+   "value": 50,
+   "source": "December Submission/facts/demo_check.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "demo.timestamp",
+   "metric": "smoke test time",
+   "value": "2026-12-04 14:28:16",
+   "source": "December Submission/facts/demo_check.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "data.subjects",
+   "metric": "subjects",
+   "value": 26,
+   "source": "RESULTS_BINARY_IMPROVEMENT.md",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "data.eeg",
+   "metric": "EEG",
+   "value": "30 channels @ 200 Hz, band-pass 0.5-45 Hz",
+   "source": "preprocess_tuberlin.py",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "data.fnirs",
+   "metric": "fNIRS",
+   "value": "36 channels @ 10 Hz, HbO + HbR, band-pass 0.01-0.1 Hz",
+   "source": "preprocess_tuberlin.py",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "data.features",
+   "metric": "features per window",
+   "value": {
+    "total": 1476,
+    "eeg": 540,
+    "fnirs": 936
+   },
+   "source": "serving/feature_schema.json",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "data.windows_primary",
+   "metric": "binary windows, 10 s / 5 s stride",
+   "value": 4576,
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "data.windows_dense",
+   "metric": "binary windows, 10 s / 1 s stride",
+   "value": 21216,
+   "source": "data/tuberlin_sliding_augmented.csv (counted)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  },
+  {
+   "id": "data.lockbox",
+   "metric": "lockbox subjects",
+   "value": [
+    6,
+    8,
+    16,
+    18,
+    19,
+    21,
+    22,
+    26
+   ],
+   "source": "RESULTS_BINARY_IMPROVEMENT.md (generated by research/report.py from run_20260820_141126_19cb)",
+   "method": "read from artifact",
+   "reproduced_on": "2026-12-06"
+  }
+ ],
+ "tables": {
+  "per_subject_served": [
+   {
+    "subject": 17,
+    "acc": 0.807,
+    "f1": 0.807,
+    "auc": 0.891
+   },
+   {
+    "subject": 3,
+    "acc": 0.807,
+    "f1": 0.803,
+    "auc": 0.909
+   },
+   {
+    "subject": 7,
+    "acc": 0.756,
+    "f1": 0.756,
+    "auc": 0.804
+   },
+   {
+    "subject": 25,
+    "acc": 0.756,
+    "f1": 0.753,
+    "auc": 0.849
+   },
+   {
+    "subject": 16,
+    "acc": 0.722,
+    "f1": 0.718,
+    "auc": 0.798
+   },
+   {
+    "subject": 10,
+    "acc": 0.705,
+    "f1": 0.705,
+    "auc": 0.748
+   },
+   {
+    "subject": 9,
+    "acc": 0.688,
+    "f1": 0.686,
+    "auc": 0.774
+   },
+   {
+    "subject": 22,
+    "acc": 0.676,
+    "f1": 0.675,
+    "auc": 0.722
+   },
+   {
+    "subject": 11,
+    "acc": 0.676,
+    "f1": 0.674,
+    "auc": 0.747
+   },
+   {
+    "subject": 24,
+    "acc": 0.676,
+    "f1": 0.671,
+    "auc": 0.752
+   },
+   {
+    "subject": 15,
+    "acc": 0.676,
+    "f1": 0.667,
+    "auc": 0.711
+   },
+   {
+    "subject": 1,
+    "acc": 0.67,
+    "f1": 0.67,
+    "auc": 0.751
+   },
+   {
+    "subject": 6,
+    "acc": 0.659,
+    "f1": 0.649,
+    "auc": 0.707
+   },
+   {
+    "subject": 18,
+    "acc": 0.648,
+    "f1": 0.645,
+    "auc": 0.678
+   },
+   {
+    "subject": 13,
+    "acc": 0.648,
+    "f1": 0.643,
+    "auc": 0.771
+   },
+   {
+    "subject": 20,
+    "acc": 0.636,
+    "f1": 0.632,
+    "auc": 0.679
+   },
+   {
+    "subject": 23,
+    "acc": 0.608,
+    "f1": 0.599,
+    "auc": 0.586
+   },
+   {
+    "subject": 8,
+    "acc": 0.574,
+    "f1": 0.566,
+    "auc": 0.561
+   },
+   {
+    "subject": 4,
+    "acc": 0.562,
+    "f1": 0.561,
+    "auc": 0.595
+   },
+   {
+    "subject": 26,
+    "acc": 0.523,
+    "f1": 0.522,
+    "auc": 0.526
+   },
+   {
+    "subject": 21,
+    "acc": 0.517,
+    "f1": 0.499,
+    "auc": 0.546
+   },
+   {
+    "subject": 19,
+    "acc": 0.511,
+    "f1": 0.485,
+    "auc": 0.556
+   },
+   {
+    "subject": 2,
+    "acc": 0.494,
+    "f1": 0.491,
+    "auc": 0.494
+   },
+   {
+    "subject": 5,
+    "acc": 0.483,
+    "f1": 0.482,
+    "auc": 0.483
+   },
+   {
+    "subject": 14,
+    "acc": 0.477,
+    "f1": 0.475,
+    "auc": 0.519
+   },
+   {
+    "subject": 12,
+    "acc": 0.449,
+    "f1": 0.431,
+    "auc": 0.455
+   }
+  ],
+  "leaderboard": [
+   {
+    "arm": "S5_proj192",
+    "stage": "S5_capacity",
+    "f1": 0.6611,
+    "f1_sd": 0.101,
+    "acc": 0.669,
+    "auc": 0.721,
+    "mcc": 0.348,
+    "params": 620570,
+    "gap": 0.146,
+    "delta": 0.016,
+    "p": 0.309,
+    "note": "projection width 192"
+   },
+   {
+    "arm": "S10_stride1s",
+    "stage": "S10_data",
+    "f1": 0.6566,
+    "f1_sd": 0.114,
+    "acc": 0.662,
+    "auc": 0.721,
+    "mcc": 0.333,
+    "params": 245594,
+    "gap": 0.217,
+    "delta": 0.011,
+    "p": 0.461,
+    "note": "dense windows: 10s / 1s stride (4.6x rows)"
+   },
+   {
+    "arm": "S4_drop_low",
+    "stage": "S4_dropout",
+    "f1": 0.6537,
+    "f1_sd": 0.12,
+    "acc": 0.658,
+    "auc": 0.71,
+    "mcc": 0.32,
+    "params": 245594,
+    "gap": 0.194,
+    "delta": 0.009,
+    "p": 0.655,
+    "note": "dropout 0.3 / 0.3"
+   },
+   {
+    "arm": "S2_no_sched",
+    "stage": "S2_schedule",
+    "f1": 0.6474,
+    "f1_sd": 0.093,
+    "acc": 0.655,
+    "auc": 0.716,
+    "mcc": 0.325,
+    "params": 245594,
+    "gap": 0.233,
+    "delta": 0.002,
+    "p": 0.819,
+    "note": "no LR schedule (control)"
+   },
+   {
+    "arm": "S5_proj32_enc32",
+    "stage": "S5_capacity",
+    "f1": 0.6466,
+    "f1_sd": 0.112,
+    "acc": 0.656,
+    "auc": 0.726,
+    "mcc": 0.325,
+    "params": 66114,
+    "gap": 0.152,
+    "delta": 0.002,
+    "p": 0.929,
+    "note": "narrow: proj 32 / enc 32 / head [32]"
+   },
+   {
+    "arm": "A0_baseline",
+    "stage": "S0_baseline",
+    "f1": 0.6451,
+    "f1_sd": 0.078,
+    "acc": 0.654,
+    "auc": 0.717,
+    "mcc": 0.324,
+    "params": 245594,
+    "gap": 0.163,
+    "delta": NaN,
+    "p": NaN,
+    "note": "served binary architecture + config.py training hyperparameters"
+   },
+   {
+    "arm": "S5_blocks1",
+    "stage": "S5_capacity",
+    "f1": 0.6433,
+    "f1_sd": 0.084,
+    "acc": 0.647,
+    "auc": 0.704,
+    "mcc": 0.302,
+    "params": 207578,
+    "gap": 0.158,
+    "delta": -0.002,
+    "p": 0.89,
+    "note": "1 residual block"
+   },
+   {
+    "arm": "S4_drop_mid",
+    "stage": "S4_dropout",
+    "f1": 0.6414,
+    "f1_sd": 0.104,
+    "acc": 0.645,
+    "auc": 0.697,
+    "mcc": 0.298,
+    "params": 245594,
+    "gap": 0.245,
+    "delta": -0.004,
+    "p": 0.804,
+    "note": "dropout 0.4 / 0.5"
+   },
+   {
+    "arm": "S7_md010",
+    "stage": "S7_modality_dropout",
+    "f1": 0.6396,
+    "f1_sd": 0.1,
+    "acc": 0.648,
+    "auc": 0.71,
+    "mcc": 0.308,
+    "params": 245594,
+    "gap": 0.189,
+    "delta": -0.006,
+    "p": 0.688,
+    "note": "modality dropout 0.1 / 0.1"
+   },
+   {
+    "arm": "S8_noise20",
+    "stage": "S8_noise",
+    "f1": 0.638,
+    "f1_sd": 0.105,
+    "acc": 0.647,
+    "auc": 0.713,
+    "mcc": 0.306,
+    "params": 245594,
+    "gap": 0.184,
+    "delta": -0.007,
+    "p": 0.635,
+    "note": "input noise 0.20"
+   },
+   {
+    "arm": "S3_wd0",
+    "stage": "S3_weight_decay",
+    "f1": 0.6352,
+    "f1_sd": 0.11,
+    "acc": 0.651,
+    "auc": 0.712,
+    "mcc": 0.321,
+    "params": 245594,
+    "gap": 0.144,
+    "delta": -0.01,
+    "p": 0.494,
+    "note": "no weight decay"
+   },
+   {
+    "arm": "S2_longer_p15",
+    "stage": "S2_schedule",
+    "f1": 0.6316,
+    "f1_sd": 0.1,
+    "acc": 0.642,
+    "auc": 0.702,
+    "mcc": 0.299,
+    "params": 245594,
+    "gap": 0.214,
+    "delta": -0.014,
+    "p": 0.107,
+    "note": "longer budget, patience 15"
+   },
+   {
+    "arm": "S2_longer_p25",
+    "stage": "S2_schedule",
+    "f1": 0.6316,
+    "f1_sd": 0.1,
+    "acc": 0.642,
+    "auc": 0.702,
+    "mcc": 0.299,
+    "params": 245594,
+    "gap": 0.214,
+    "delta": -0.014,
+    "p": 0.107,
+    "note": "longer budget, patience 25"
+   },
+   {
+    "arm": "S6_mlp_concat",
+    "stage": "S6_architecture",
+    "f1": 0.6294,
+    "f1_sd": 0.101,
+    "acc": 0.636,
+    "auc": 0.683,
+    "mcc": 0.283,
+    "params": 236282,
+    "gap": 0.157,
+    "delta": -0.016,
+    "p": 0.23,
+    "note": "MLP encoders, concat fusion (attention ablation)"
+   },
+   {
+    "arm": "S2_cosine",
+    "stage": "S2_schedule",
+    "f1": 0.6294,
+    "f1_sd": 0.113,
+    "acc": 0.638,
+    "auc": 0.701,
+    "mcc": 0.284,
+    "params": 245594,
+    "gap": 0.254,
+    "delta": -0.016,
+    "p": 0.27,
+    "note": "cosine annealing"
+   },
+   {
+    "arm": "S3_wd01",
+    "stage": "S3_weight_decay",
+    "f1": 0.6287,
+    "f1_sd": 0.107,
+    "acc": 0.64,
+    "auc": 0.709,
+    "mcc": 0.294,
+    "params": 245594,
+    "gap": 0.207,
+    "delta": -0.016,
+    "p": 0.14,
+    "note": "weight decay 0.1"
+   },
+   {
+    "arm": "S3_wd003",
+    "stage": "S3_weight_decay",
+    "f1": 0.6283,
+    "f1_sd": 0.098,
+    "acc": 0.637,
+    "auc": 0.701,
+    "mcc": 0.287,
+    "params": 245594,
+    "gap": 0.166,
+    "delta": -0.017,
+    "p": 0.296,
+    "note": "weight decay 0.003"
+   },
+   {
+    "arm": "S1_bs64_lr1e3",
+    "stage": "S1_batch_lr",
+    "f1": 0.6281,
+    "f1_sd": 0.122,
+    "acc": 0.634,
+    "auc": 0.694,
+    "mcc": 0.278,
+    "params": 245594,
+    "gap": 0.236,
+    "delta": -0.017,
+    "p": 0.292,
+    "note": "batch 64, lr 1e-3"
+   },
+   {
+    "arm": "S8_noise10",
+    "stage": "S8_noise",
+    "f1": 0.6187,
+    "f1_sd": 0.097,
+    "acc": 0.628,
+    "auc": 0.683,
+    "mcc": 0.27,
+    "params": 245594,
+    "gap": 0.151,
+    "delta": -0.026,
+    "p": 0.094,
+    "note": "input noise 0.10"
+   },
+   {
+    "arm": "S9_dann01",
+    "stage": "S9_dann",
+    "f1": 0.6182,
+    "f1_sd": 0.098,
+    "acc": 0.626,
+    "auc": 0.68,
+    "mcc": 0.26,
+    "params": 245594,
+    "gap": 0.16,
+    "delta": -0.027,
+    "p": 0.104,
+    "note": "DANN lambda 0.1"
+   },
+   {
+    "arm": "S10_win8s",
+    "stage": "S10_data",
+    "f1": 0.616,
+    "f1_sd": 0.105,
+    "acc": 0.622,
+    "auc": 0.677,
+    "mcc": 0.255,
+    "params": 245594,
+    "gap": 0.172,
+    "delta": -0.029,
+    "p": 0.128,
+    "note": "8s windows / 4s stride"
+   },
+   {
+    "arm": "S7_md_eeg_only",
+    "stage": "S7_modality_dropout",
+    "f1": 0.615,
+    "f1_sd": 0.091,
+    "acc": 0.625,
+    "auc": 0.676,
+    "mcc": 0.259,
+    "params": 245594,
+    "gap": 0.175,
+    "delta": -0.03,
+    "p": 0.172,
+    "note": "drop EEG more often (0.3 / 0.1)"
+   },
+   {
+    "arm": "S10_norm_after_log",
+    "stage": "S10_data",
+    "f1": 0.6148,
+    "f1_sd": 0.099,
+    "acc": 0.624,
+    "auc": 0.684,
+    "mcc": 0.26,
+    "params": 245594,
+    "gap": 0.173,
+    "delta": -0.03,
+    "p": 0.05,
+    "note": "per-subject norm applied after the log"
+   },
+   {
+    "arm": "S7_md020",
+    "stage": "S7_modality_dropout",
+    "f1": 0.611,
+    "f1_sd": 0.117,
+    "acc": 0.628,
+    "auc": 0.697,
+    "mcc": 0.264,
+    "params": 245594,
+    "gap": 0.157,
+    "delta": -0.034,
+    "p": 0.209,
+    "note": "modality dropout 0.2 / 0.2"
+   },
+   {
+    "arm": "S5_proj48",
+    "stage": "S5_capacity",
+    "f1": 0.6061,
+    "f1_sd": 0.106,
+    "acc": 0.61,
+    "auc": 0.654,
+    "mcc": 0.228,
+    "params": 113402,
+    "gap": 0.118,
+    "delta": -0.039,
+    "p": 0.144,
+    "note": "projection width 48"
+   },
+   {
+    "arm": "S10_calibration_norm",
+    "stage": "S10_data",
+    "f1": 0.6049,
+    "f1_sd": 0.114,
+    "acc": 0.624,
+    "auc": 0.671,
+    "mcc": 0.263,
+    "params": 245594,
+    "gap": 0.185,
+    "delta": -0.04,
+    "p": 0.156,
+    "note": "per-subject norm from 30 calibration windows only"
+   },
+   {
+    "arm": "S8_smooth",
+    "stage": "S8_noise",
+    "f1": 0.6048,
+    "f1_sd": 0.141,
+    "acc": 0.626,
+    "auc": 0.678,
+    "mcc": 0.262,
+    "params": 245594,
+    "gap": 0.183,
+    "delta": -0.04,
+    "p": 0.171,
+    "note": "label smoothing 0.1"
+   },
+   {
+    "arm": "S1_bs64",
+    "stage": "S1_batch_lr",
+    "f1": 0.5978,
+    "f1_sd": 0.12,
+    "acc": 0.616,
+    "auc": 0.677,
+    "mcc": 0.252,
+    "params": 245594,
+    "gap": 0.115,
+    "delta": -0.047,
+    "p": 0.019,
+    "note": "batch 64"
+   },
+   {
+    "arm": "S9_dann05",
+    "stage": "S9_dann",
+    "f1": 0.5968,
+    "f1_sd": 0.117,
+    "acc": 0.613,
+    "auc": 0.668,
+    "mcc": 0.237,
+    "params": 245594,
+    "gap": 0.156,
+    "delta": -0.048,
+    "p": 0.014,
+    "note": "DANN lambda 0.5"
+   },
+   {
+    "arm": "S1_bs128",
+    "stage": "S1_batch_lr",
+    "f1": 0.5864,
+    "f1_sd": 0.104,
+    "acc": 0.607,
+    "auc": 0.688,
+    "mcc": 0.234,
+    "params": 245594,
+    "gap": 0.113,
+    "delta": -0.059,
+    "p": 0.009,
+    "note": "batch 128"
+   },
+   {
+    "arm": "S3_wd005",
+    "stage": "S3_weight_decay",
+    "f1": 0.5846,
+    "f1_sd": 0.116,
+    "acc": 0.601,
+    "auc": 0.661,
+    "mcc": 0.209,
+    "params": 245594,
+    "gap": 0.222,
+    "delta": -0.061,
+    "p": 0.004,
+    "note": "weight decay 0.05"
+   },
+   {
+    "arm": "S5_blocks3",
+    "stage": "S5_capacity",
+    "f1": 0.5841,
+    "f1_sd": 0.1,
+    "acc": 0.606,
+    "auc": 0.652,
+    "mcc": 0.235,
+    "params": 283610,
+    "gap": 0.135,
+    "delta": -0.061,
+    "p": 0.011,
+    "note": "3 residual blocks"
+   },
+   {
+    "arm": "S8_noise0",
+    "stage": "S8_noise",
+    "f1": 0.5831,
+    "f1_sd": 0.094,
+    "acc": 0.601,
+    "auc": 0.652,
+    "mcc": 0.217,
+    "params": 245594,
+    "gap": 0.134,
+    "delta": -0.062,
+    "p": 0.025,
+    "note": "no input noise"
+   },
+   {
+    "arm": "S10_no_hbr",
+    "stage": "S10_data",
+    "f1": 0.5781,
+    "f1_sd": 0.098,
+    "acc": 0.592,
+    "auc": 0.635,
+    "mcc": 0.191,
+    "params": 200666,
+    "gap": 0.086,
+    "delta": -0.067,
+    "p": 0.014,
+    "note": "HbO only (drop HbR)"
+   },
+   {
+    "arm": "S9_dann10",
+    "stage": "S9_dann",
+    "f1": 0.5778,
+    "f1_sd": 0.11,
+    "acc": 0.598,
+    "auc": 0.663,
+    "mcc": 0.213,
+    "params": 245594,
+    "gap": 0.125,
+    "delta": -0.067,
+    "p": 0.012,
+    "note": "DANN lambda 1.0"
+   },
+   {
+    "arm": "S10_no_subject_norm",
+    "stage": "S10_data",
+    "f1": 0.5698,
+    "f1_sd": 0.106,
+    "acc": 0.589,
+    "auc": 0.635,
+    "mcc": 0.19,
+    "params": 245594,
+    "gap": 0.125,
+    "delta": -0.075,
+    "p": 0.014,
+    "note": "no per-subject normalization"
+   },
+   {
+    "arm": "S6_cnn_res",
+    "stage": "S6_architecture",
+    "f1": 0.555,
+    "f1_sd": 0.084,
+    "acc": 0.576,
+    "auc": 0.604,
+    "mcc": 0.163,
+    "params": 107962,
+    "gap": 0.026,
+    "delta": -0.09,
+    "p": 0.002,
+    "note": "CNN + residual blocks, concat fusion"
+   },
+   {
+    "arm": "S1_lr1e4",
+    "stage": "S1_batch_lr",
+    "f1": 0.5547,
+    "f1_sd": 0.1,
+    "acc": 0.59,
+    "auc": 0.646,
+    "mcc": 0.208,
+    "params": 245594,
+    "gap": 0.063,
+    "delta": -0.09,
+    "p": 0.004,
+    "note": "lr 1e-4"
+   },
+   {
+    "arm": "S6_cnn_res_attn",
+    "stage": "S6_architecture",
+    "f1": 0.5467,
+    "f1_sd": 0.079,
+    "acc": 0.56,
+    "auc": 0.588,
+    "mcc": 0.125,
+    "params": 117274,
+    "gap": 0.035,
+    "delta": -0.098,
+    "p": 0.001,
+    "note": "CNN + residual + attention fusion"
+   },
+   {
+    "arm": "S6_cnn_wide",
+    "stage": "S6_architecture",
+    "f1": 0.5467,
+    "f1_sd": 0.071,
+    "acc": 0.566,
+    "auc": 0.605,
+    "mcc": 0.142,
+    "params": 363930,
+    "gap": 0.076,
+    "delta": -0.098,
+    "p": 0.0,
+    "note": "CNN + residual + attention, 128 filters"
+   },
+   {
+    "arm": "S4_drop_high",
+    "stage": "S4_dropout",
+    "f1": 0.5083,
+    "f1_sd": 0.127,
+    "acc": 0.565,
+    "auc": 0.602,
+    "mcc": 0.15,
+    "params": 245594,
+    "gap": 0.04,
+    "delta": -0.137,
+    "p": 0.0,
+    "note": "dropout 0.6 / 0.7"
+   },
+   {
+    "arm": "S6_cnn",
+    "stage": "S6_architecture",
+    "f1": 0.4786,
+    "f1_sd": 0.087,
+    "acc": 0.531,
+    "auc": 0.552,
+    "mcc": 0.075,
+    "params": 54842,
+    "gap": 0.026,
+    "delta": -0.166,
+    "p": 0.0,
+    "note": "1D CNN over channel axis, concat fusion"
+   }
+  ],
+  "protocol_study": {
+   "P1_pooled_window_shuffled": {
+    "linear": 0.6785444947209653,
+    "hybrid_mean": 0.9729135243841126,
+    "hybrid_seed_std": 0.008986007896050922
+   },
+   "P2_pooled_trial_grouped": {
+    "linear": 0.6508295625942685,
+    "hybrid_mean": 0.6510966566113625,
+    "hybrid_seed_std": 0.006457447989235027
+   },
+   "P3_within_window_shuffled": {
+    "linear": 0.9329279788838611,
+    "hybrid_mean": 0.9649949723479135,
+    "hybrid_seed_std": 0.010451621009970104
+   },
+   "P4_within_trial_grouped": {
+    "linear": 0.6080316742081449,
+    "hybrid_mean": 0.6047479889391655,
+    "hybrid_seed_std": 0.014411391318622067
+   },
+   "P5_loso": {
+    "linear": 0.6216534690799397,
+    "hybrid_mean": 0.6415598290598291,
+    "hybrid_seed_std": 0.001091575772541584
+   }
+  },
+  "protocol_results": {
+   "linear": {
+    "P1_pooled_window_shuffled": {
+     "acc": 0.6785444947209653,
+     "f1": 0.6785320507631937,
+     "train_acc": 0.6806891146061804,
+     "fold_acc": [
+      0.6566918001885014,
+      0.6870139052557153,
+      0.6799434362479377,
+      0.6919632335611595,
+      0.6771152486448268
+     ]
+    },
+    "P2_pooled_trial_grouped": {
+     "acc": 0.6508295625942685,
+     "f1": 0.6508156330350074,
+     "train_acc": 0.6954653803342676,
+     "fold_acc": [
+      0.6012284431845027,
+      0.676937441643324,
+      0.6673753838884952,
+      0.6534372785258682,
+      0.6548547129695251
+     ]
+    },
+    "P3_within_window_shuffled": {
+     "acc": 0.9329279788838611,
+     "acc_std": 0.03616763151938075,
+     "train_acc": 0.9461249925020253,
+     "per_subject": {
+      "1": 0.9117647058823529,
+      "2": 0.946078431372549,
+      "3": 0.9424019607843137,
+      "4": 0.9534313725490197,
+      "5": 0.9816176470588235,
+      "6": 0.9558823529411765,
+      "7": 0.9142156862745098,
+      "8": 0.9044117647058824,
+      "9": 0.8737745098039216,
+      "10": 0.9583333333333334,
+      "11": 0.9705882352941176,
+      "12": 0.9105392156862745,
+      "13": 0.9607843137254902,
+      "14": 0.8308823529411765,
+      "15": 0.9558823529411765,
+      "16": 0.9718137254901961,
+      "17": 0.9632352941176471,
+      "18": 0.9154411764705882,
+      "19": 0.8639705882352942,
+      "20": 0.9154411764705882,
+      "21": 0.946078431372549,
+      "22": 0.9166666666666666,
+      "23": 0.946078431372549,
+      "24": 0.9509803921568627,
+      "25": 0.9313725490196079,
+      "26": 0.9644607843137255
+     }
+    },
+    "P4_within_trial_grouped": {
+     "acc": 0.6080316742081449,
+     "acc_std": 0.10242968883955711,
+     "train_acc": 0.9668174962292609,
+     "per_subject": {
+      "1": 0.6703431372549019,
+      "2": 0.42892156862745096,
+      "3": 0.6397058823529411,
+      "4": 0.42769607843137253,
+      "5": 0.5575980392156863,
+      "6": 0.5796568627450981,
+      "7": 0.5036764705882353,
+      "8": 0.46568627450980393,
+      "9": 0.6544117647058824,
+      "10": 0.5661764705882353,
+      "11": 0.6911764705882353,
+      "12": 0.678921568627451,
+      "13": 0.553921568627451,
+      "14": 0.5845588235294118,
+      "15": 0.5931372549019608,
+      "16": 0.8382352941176471,
+      "17": 0.7769607843137255,
+      "18": 0.5551470588235294,
+      "19": 0.5428921568627451,
+      "20": 0.6838235294117647,
+      "21": 0.5183823529411765,
+      "22": 0.6924019607843137,
+      "23": 0.6764705882352942,
+      "24": 0.5257352941176471,
+      "25": 0.6887254901960784,
+      "26": 0.7144607843137255
+     }
+    },
+    "P5_loso": {
+     "acc": 0.6216534690799397,
+     "f1": 0.6215970758462517,
+     "acc_subject_mean": 0.6216534690799396,
+     "acc_std": 0.0960931596931339,
+     "train_acc": 0.6883710407239819,
+     "per_subject": {
+      "1": 0.6311274509803921,
+      "2": 0.5637254901960784,
+      "3": 0.7009803921568627,
+      "4": 0.6213235294117647,
+      "5": 0.6740196078431373,
+      "6": 0.6421568627450981,
+      "7": 0.7009803921568627,
+      "8": 0.5073529411764706,
+      "9": 0.7450980392156863,
+      "10": 0.7769607843137255,
+      "11": 0.6666666666666666,
+      "12": 0.4571078431372549,
+      "13": 0.5955882352941176,
+      "14": 0.5723039215686274,
+      "15": 0.616421568627451,
+      "16": 0.6985294117647058,
+      "17": 0.758578431372549,
+      "18": 0.5367647058823529,
+      "19": 0.6948529411764706,
+      "20": 0.5465686274509803,
+      "21": 0.3639705882352941,
+      "22": 0.6470588235294118,
+      "23": 0.5980392156862745,
+      "24": 0.6421568627450981,
+      "25": 0.6899509803921569,
+      "26": 0.5147058823529411
+     }
+    },
+    "tests": {
+     "P3_vs_P4_wilcoxon_p": 8.291147751986402e-06,
+     "P3_minus_P4": 0.32489630467571645,
+     "P4_vs_P5_wilcoxon_p": 0.5676447557704574,
+     "P4_minus_P5": -0.013621794871794858
+    },
+    "seconds": 158.9
+   },
+   "hybrid_s42": {
+    "P1_pooled_window_shuffled": {
+     "acc": 0.9806278280542986,
+     "f1": 0.9806269231397042,
+     "train_acc": 0.9945206545133397,
+     "fold_acc": [
+      0.9778510838831291,
+      0.9752533584727787,
+      0.983030874381334,
+      0.983030874381334,
+      0.983973603582371
+     ]
+    },
+    "P2_pooled_trial_grouped": {
+     "acc": 0.6575697586726998,
+     "f1": 0.6552266833382672,
+     "train_acc": 0.9955570027859183,
+     "fold_acc": [
+      0.6557996692652964,
+      0.6650326797385621,
+      0.66194188518781,
+      0.6680841011103237,
+      0.6369005433498701
+     ]
+    },
+    "P3_within_window_shuffled": {
+     "acc": 0.9535256410256411,
+     "acc_std": 0.04940768331081373,
+     "train_acc": 0.9646344385046834,
+     "per_subject": {
+      "1": 0.9803921568627451,
+      "2": 0.9963235294117647,
+      "3": 0.9803921568627451,
+      "4": 0.9007352941176471,
+      "5": 0.9852941176470589,
+      "6": 0.8639705882352942,
+      "7": 0.8357843137254902,
+      "8": 0.9620098039215687,
+      "9": 0.991421568627451,
+      "10": 0.9926470588235294,
+      "11": 0.9877450980392157,
+      "12": 0.8578431372549019,
+      "13": 0.9656862745098039,
+      "14": 0.9227941176470589,
+      "15": 0.9669117647058824,
+      "16": 0.9987745098039216,
+      "17": 0.9877450980392157,
+      "18": 0.9338235294117647,
+      "19": 0.9669117647058824,
+      "20": 0.9215686274509803,
+      "21": 0.8688725490196079,
+      "22": 0.9975490196078431,
+      "23": 0.9828431372549019,
+      "24": 0.9828431372549019,
+      "25": 0.9938725490196079,
+      "26": 0.9669117647058824
+     }
+    },
+    "P4_within_trial_grouped": {
+     "acc": 0.5881410256410257,
+     "acc_std": 0.10387642556598403,
+     "train_acc": 0.9910602061337355,
+     "per_subject": {
+      "1": 0.5735294117647058,
+      "2": 0.6004901960784313,
+      "3": 0.6899509803921569,
+      "4": 0.5232843137254902,
+      "5": 0.6605392156862745,
+      "6": 0.508578431372549,
+      "7": 0.4252450980392157,
+      "8": 0.6004901960784313,
+      "9": 0.5882352941176471,
+      "10": 0.6605392156862745,
+      "11": 0.7095588235294118,
+      "12": 0.4693627450980392,
+      "13": 0.5098039215686274,
+      "14": 0.48161764705882354,
+      "15": 0.5772058823529411,
+      "16": 0.8308823529411765,
+      "17": 0.7303921568627451,
+      "18": 0.4068627450980392,
+      "19": 0.5955882352941176,
+      "20": 0.7254901960784313,
+      "21": 0.4840686274509804,
+      "22": 0.6372549019607843,
+      "23": 0.49754901960784315,
+      "24": 0.6568627450980392,
+      "25": 0.6348039215686274,
+      "26": 0.5134803921568627
+     }
+    },
+    "P5_loso": {
+     "acc": 0.6427696078431373,
+     "f1": 0.6418807124138923,
+     "acc_subject_mean": 0.6427696078431373,
+     "acc_std": 0.10076078466667276,
+     "train_acc": 0.9950584464555052,
+     "per_subject": {
+      "1": 0.6642156862745098,
+      "2": 0.4950980392156863,
+      "3": 0.8553921568627451,
+      "4": 0.5404411764705882,
+      "5": 0.7316176470588235,
+      "6": 0.7450980392156863,
+      "7": 0.6850490196078431,
+      "8": 0.44607843137254904,
+      "9": 0.6519607843137255,
+      "10": 0.678921568627451,
+      "11": 0.6740196078431373,
+      "12": 0.6605392156862745,
+      "13": 0.6421568627450981,
+      "14": 0.5453431372549019,
+      "15": 0.6176470588235294,
+      "16": 0.6887254901960784,
+      "17": 0.7610294117647058,
+      "18": 0.5931372549019608,
+      "19": 0.7034313725490197,
+      "20": 0.5784313725490197,
+      "21": 0.5122549019607843,
+      "22": 0.7279411764705882,
+      "23": 0.5220588235294118,
+      "24": 0.7291666666666666,
+      "25": 0.7561274509803921,
+      "26": 0.5061274509803921
+     }
+    },
+    "tests": {
+     "P3_vs_P4_wilcoxon_p": 2.9802322387695312e-08,
+     "P3_minus_P4": 0.36538461538461536,
+     "P4_vs_P5_wilcoxon_p": 0.01880330955160002,
+     "P4_minus_P5": -0.05462858220211163
+    },
+    "seconds": 3017.0
+   },
+   "hybrid_s7": {
+    "P1_pooled_window_shuffled": {
+     "acc": 0.9630467571644042,
+     "f1": 0.9630015023397167,
+     "train_acc": 0.98006223967836,
+     "fold_acc": [
+      0.9658341187558906,
+      0.9497996700447796,
+      0.9728965354701862,
+      0.9596983266556681,
+      0.9670044779637049
+     ]
+    },
+    "P2_pooled_trial_grouped": {
+     "acc": 0.6446549773755657,
+     "f1": 0.641592980944282,
+     "train_acc": 0.9919544633222876,
+     "fold_acc": [
+      0.657563025210084,
+      0.6654854712969526,
+      0.6187101346562721,
+      0.6066619418851878,
+      0.6746987951807228
+     ]
+    },
+    "P3_within_window_shuffled": {
+     "acc": 0.9739819004524887,
+     "acc_std": 0.018378456097766886,
+     "train_acc": 0.9866975812075822,
+     "per_subject": {
+      "1": 0.9534313725490197,
+      "2": 0.991421568627451,
+      "3": 0.9767156862745098,
+      "4": 0.9852941176470589,
+      "5": 0.9975490196078431,
+      "6": 0.9889705882352942,
+      "7": 0.9534313725490197,
+      "8": 0.9767156862745098,
+      "9": 0.9583333333333334,
+      "10": 0.9852941176470589,
+      "11": 0.9632352941176471,
+      "12": 0.9779411764705882,
+      "13": 0.946078431372549,
+      "14": 0.9730392156862745,
+      "15": 0.9313725490196079,
+      "16": 0.9865196078431373,
+      "17": 0.9607843137254902,
+      "18": 0.9950980392156863,
+      "19": 1.0,
+      "20": 0.9865196078431373,
+      "21": 0.9730392156862745,
+      "22": 0.9718137254901961,
+      "23": 0.9938725490196079,
+      "24": 0.9399509803921569,
+      "25": 0.9840686274509803,
+      "26": 0.9730392156862745
+     }
+    },
+    "P4_within_trial_grouped": {
+     "acc": 0.6121323529411764,
+     "acc_std": 0.09293208180248101,
+     "train_acc": 0.998805932629462,
+     "per_subject": {
+      "1": 0.5502450980392157,
+      "2": 0.5428921568627451,
+      "3": 0.7561274509803921,
+      "4": 0.45465686274509803,
+      "5": 0.6029411764705882,
+      "6": 0.5012254901960784,
+      "7": 0.5367647058823529,
+      "8": 0.6691176470588235,
+      "9": 0.6544117647058824,
+      "10": 0.6421568627450981,
+      "11": 0.6776960784313726,
+      "12": 0.4791666666666667,
+      "13": 0.5747549019607843,
+      "14": 0.5024509803921569,
+      "15": 0.5931372549019608,
+      "16": 0.7536764705882353,
+      "17": 0.6286764705882353,
+      "18": 0.45588235294117646,
+      "19": 0.6752450980392157,
+      "20": 0.7352941176470589,
+      "21": 0.6017156862745098,
+      "22": 0.7536764705882353,
+      "23": 0.6850490196078431,
+      "24": 0.6323529411764706,
+      "25": 0.7046568627450981,
+      "26": 0.5514705882352942
+     }
+    },
+    "P5_loso": {
+     "acc": 0.6412613122171946,
+     "f1": 0.638182778803144,
+     "acc_subject_mean": 0.6412613122171946,
+     "acc_std": 0.10082235735555921,
+     "train_acc": 0.9899868024132731,
+     "per_subject": {
+      "1": 0.6519607843137255,
+      "2": 0.5318627450980392,
+      "3": 0.8590686274509803,
+      "4": 0.5392156862745098,
+      "5": 0.7365196078431373,
+      "6": 0.7720588235294118,
+      "7": 0.6801470588235294,
+      "8": 0.46568627450980393,
+      "9": 0.6666666666666666,
+      "10": 0.6801470588235294,
+      "11": 0.6482843137254902,
+      "12": 0.5269607843137255,
+      "13": 0.6593137254901961,
+      "14": 0.5232843137254902,
+      "15": 0.6323529411764706,
+      "16": 0.6948529411764706,
+      "17": 0.7377450980392157,
+      "18": 0.5894607843137255,
+      "19": 0.7071078431372549,
+      "20": 0.5821078431372549,
+      "21": 0.47058823529411764,
+      "22": 0.7205882352941176,
+      "23": 0.5857843137254902,
+      "24": 0.7205882352941176,
+      "25": 0.7647058823529411,
+      "26": 0.5257352941176471
+     }
+    },
+    "tests": {
+     "P3_vs_P4_wilcoxon_p": 8.28420092423266e-06,
+     "P3_minus_P4": 0.3618495475113122,
+     "P4_vs_P5_wilcoxon_p": 0.11648222804069519,
+     "P4_minus_P5": -0.029128959276018107
+    },
+    "seconds": 2327.2
+   },
+   "hybrid_s123": {
+    "P1_pooled_window_shuffled": {
+     "acc": 0.975065987933635,
+     "f1": 0.9750552101362413,
+     "train_acc": 0.989206274834,
+     "fold_acc": [
+      0.9729029217719133,
+      0.9837379212821117,
+      0.9778458637756304,
+      0.9747819938722602,
+      0.9660617487626679
+     ]
+    },
+    "P2_pooled_trial_grouped": {
+     "acc": 0.651065233785822,
+     "f1": 0.6472059308792977,
+     "train_acc": 0.9900103860061338,
+     "fold_acc": [
+      0.6636321195144724,
+      0.6387904559414127,
+      0.6529648003779825,
+      0.6380817387195842,
+      0.6617056461138673
+     ]
+    },
+    "P3_within_window_shuffled": {
+     "acc": 0.967477375565611,
+     "acc_std": 0.030092671268040872,
+     "train_acc": 0.979753354575788,
+     "per_subject": {
+      "1": 0.9791666666666666,
+      "2": 0.9693627450980392,
+      "3": 0.9571078431372549,
+      "4": 0.9877450980392157,
+      "5": 0.9938725490196079,
+      "6": 0.9889705882352942,
+      "7": 0.9681372549019608,
+      "8": 0.9436274509803921,
+      "9": 0.9313725490196079,
+      "10": 0.9877450980392157,
+      "11": 0.9816176470588235,
+      "12": 0.9656862745098039,
+      "13": 0.9117647058823529,
+      "14": 0.9546568627450981,
+      "15": 0.9227941176470589,
+      "16": 0.9828431372549019,
+      "17": 0.9742647058823529,
+      "18": 0.991421568627451,
+      "19": 0.9975490196078431,
+      "20": 0.9865196078431373,
+      "21": 0.9803921568627451,
+      "22": 0.991421568627451,
+      "23": 0.9730392156862745,
+      "24": 0.8688725490196079,
+      "25": 0.9791666666666666,
+      "26": 0.9852941176470589
+     }
+    },
+    "P4_within_trial_grouped": {
+     "acc": 0.6139705882352942,
+     "acc_std": 0.10596345387124981,
+     "train_acc": 0.9975333081950729,
+     "per_subject": {
+      "1": 0.5759803921568627,
+      "2": 0.5808823529411765,
+      "3": 0.6409313725490197,
+      "4": 0.42892156862745096,
+      "5": 0.7463235294117647,
+      "6": 0.6115196078431373,
+      "7": 0.5502450980392157,
+      "8": 0.6409313725490197,
+      "9": 0.5502450980392157,
+      "10": 0.7022058823529411,
+      "11": 0.6997549019607843,
+      "12": 0.45465686274509803,
+      "13": 0.5649509803921569,
+      "14": 0.616421568627451,
+      "15": 0.4730392156862745,
+      "16": 0.7892156862745098,
+      "17": 0.6740196078431373,
+      "18": 0.3700980392156863,
+      "19": 0.7156862745098039,
+      "20": 0.7561274509803921,
+      "21": 0.6544117647058824,
+      "22": 0.616421568627451,
+      "23": 0.6580882352941176,
+      "24": 0.5919117647058824,
+      "25": 0.7573529411764706,
+      "26": 0.5428921568627451
+     }
+    },
+    "P5_loso": {
+     "acc": 0.6406485671191554,
+     "f1": 0.638760056324125,
+     "acc_subject_mean": 0.6406485671191555,
+     "acc_std": 0.09254799902612368,
+     "train_acc": 0.9924830316742081,
+     "per_subject": {
+      "1": 0.6507352941176471,
+      "2": 0.5563725490196079,
+      "3": 0.8553921568627451,
+      "4": 0.5318627450980392,
+      "5": 0.6776960784313726,
+      "6": 0.758578431372549,
+      "7": 0.6666666666666666,
+      "8": 0.5159313725490197,
+      "9": 0.633578431372549,
+      "10": 0.6936274509803921,
+      "11": 0.7022058823529411,
+      "12": 0.6017156862745098,
+      "13": 0.6495098039215687,
+      "14": 0.5183823529411765,
+      "15": 0.6200980392156863,
+      "16": 0.6666666666666666,
+      "17": 0.7463235294117647,
+      "18": 0.5698529411764706,
+      "19": 0.678921568627451,
+      "20": 0.5992647058823529,
+      "21": 0.46691176470588236,
+      "22": 0.678921568627451,
+      "23": 0.5686274509803921,
+      "24": 0.7120098039215687,
+      "25": 0.7916666666666666,
+      "26": 0.5453431372549019
+     }
+    },
+    "tests": {
+     "P3_vs_P4_wilcoxon_p": 8.291147751986402e-06,
+     "P3_minus_P4": 0.3535067873303168,
+     "P4_vs_P5_wilcoxon_p": 0.26922175002741777,
+     "P4_minus_P5": -0.02667797888386123
+    },
+    "seconds": 2337.5
+   }
+  }
+ }
+}

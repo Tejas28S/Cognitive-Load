@@ -1,0 +1,38 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"15px","primaryColor":"#e8f1fc","primaryBorderColor":"#257de0","primaryTextColor":"#191919","lineColor":"#4d4d4d","secondaryColor":"#fdeee5","tertiaryColor":"#f5f5f5","clusterBkg":"#fafafa","clusterBorder":"#9c9c9c","actorBkg":"#e8f1fc","actorBorder":"#257de0","noteBkgColor":"#fff7e0","noteBorderColor":"#f2a600"}}}%%
+classDiagram
+  direction LR
+  class datamod {
+    +split_dev_lockbox(subjects, n_lockbox, seed)
+    +loso_folds(ds, pool_subjects, val_fraction, seed)
+    +scale_fold(ds, fold)
+  }
+  class leakage {
+    +check_subject_disjoint(ds, fold)
+    +check_trial_disjoint(ds, fold)
+    +check_window_disjoint(ds, fold)
+    +check_duplicate_rows(ds, fold)
+    +check_scaler_fit_rows(fold, scaled)
+    +check_heldout_excluded(ds, fold)
+    +audit_fold(ds, fold, scaled)
+    +audit_dataset(ds)
+  }
+  class LeakageError
+  class train {
+    +train_fold(spec, schema, n_classes, split, seed)
+    +predict(model, eeg, fnirs)
+    +modality_gates(model, eeg, fnirs)
+  }
+  class metrics {
+    +compute_metrics(y_true, y_pred, y_prob, n_classes)
+    +per_subject_metrics(df, ...)
+    +aggregate_folds(per_subject)
+  }
+  class verify_run {
+    +verify(run_dir)
+  }
+  class DualStreamNet
+  datamod --> leakage : folds audited by
+  leakage ..> LeakageError : raises
+  train --> DualStreamNet : trains
+  train --> metrics : scored by
+  verify_run --> metrics : recomputes with

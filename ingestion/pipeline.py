@@ -40,7 +40,7 @@ from .normalizer import SchemaNormalizer                                  # noqa
 from .parser import DatasetParser                                         # noqa: E402
 from .projection import ChannelProjector, combine_verdicts                # noqa: E402
 
-BUNDLES = {"binary": "serving", "3class": "serving_3class"}
+BUNDLES = {"binary": "serving", "3class": "serving_3class", "common": "serving_common"}
 
 
 class UniversalPredictor:
@@ -66,6 +66,10 @@ class UniversalPredictor:
 
         self.target_columns = (self.upload_service.eeg_cols
                                + self.upload_service.fnirs_cols)
+        # A bundle trained on the Common Montage Space declares it in its schema;
+        # raw recordings then go through ingestion/common_space.py instead of the
+        # full-montage projection.
+        self.cms = self.upload_service.schema.get("cms")
 
     # ── Public entry point ──────────────────────────────────────────────────
 
@@ -149,6 +153,8 @@ class UniversalPredictor:
             if rec.hbo is not None and merged.hbo is None:
                 merged.hbo, merged.hbr, merged.fnirs_fs = (
                     rec.hbo, rec.hbr, rec.fnirs_fs)
+                merged.fnirs_sync = rec.fnirs_sync
+                merged.fnirs_channels = rec.fnirs_channels
             merged.warnings.extend(rec.warnings)
             merged.provenance.update(rec.provenance)
             merged.dataset = merged.dataset or rec.dataset
@@ -156,6 +162,9 @@ class UniversalPredictor:
 
         combined = _merge_reports(mapping_reports)
         profile = self.profiles.get(dataset or merged.dataset or "", {})
+
+        if self.cms:
+            return self._predict_cms(merged, combined, profile, parsed, subject_id, max_windows)
 
         # Project onto the bundle's channel layout.
         eeg_arr, eeg_rep = self.projector.project_eeg(merged)
@@ -250,6 +259,80 @@ class UniversalPredictor:
             projection_reports=[r for r in (eeg_rep, fn_rep) if r],
             verdict=verdict,
         )
+
+    # ── Common Montage Space path ───────────────────────────────────────────
+
+    def _predict_cms(self, merged, combined, profile, parsed, subject_id, max_windows):
+        """Raw signals -> common_space features (the code TU Berlin training used) -> same preprocessing -> model."""
+        from . import common_space as cms
+
+        missing = [m for m, ok in (("EEG", merged.eeg is not None), ("fNIRS", merged.hbo is not None)) if not ok]
+        if missing:
+            return self._refusal(
+                "missing_modality",
+                f"The Common Montage Space model needs both EEG and fNIRS; this upload has no {' or '.join(missing)}.",
+                {"missing_modalities": missing,
+                 "remedy": "Upload the EEG file and the fNIRS file of the same recording together."},
+                mapping_report=combined)
+
+        pcfg = profile.get("cms") or {}
+        rule = pcfg.get("prefrontal_channels", "all")
+        try:
+            eeg_c, fn_c = cms.prepare_signals(
+                merged.eeg, merged.eeg_channels, merged.eeg_fs, merged.hbo, merged.hbr, merged.fnirs_fs,
+                fnirs_channels=merged.fnirs_channels or None, prefrontal_rule=rule)
+        except cms.CMSError as exc:
+            return self._refusal(
+                "insufficient_channel_coverage", str(exc),
+                {**exc.detail, "feature_space": "common_montage_space",
+                 "remedy": "The Common Montage Space needs the 14 electrodes "
+                           f"{', '.join(cms.CMS_EEG_CHANNELS)} and prefrontal fNIRS. "
+                           "See docs/adding_a_new_dataset.md."},
+                mapping_report=combined)
+
+        sid = subject_id or merged.subject_id or "UPLOAD"
+        info = {"feature_space": "common_montage_space", "cms_version": cms.CMS_VERSION,
+                "eeg_electrodes": cms.CMS_EEG_CHANNELS, "eeg_reference": "common average (14 electrodes)",
+                "prefrontal_rule": rule if isinstance(rule, str) else "listed channels",
+                "n_fnirs_channels_in_file": int(merged.hbo.shape[1]),
+                "window_sec": cms.WINDOW_SEC, "stride_sec": cms.STRIDE_SEC}
+        rows, mode = None, "continuous"
+        align = pcfg.get("alignment") or {}
+        if align.get("method") == "event_blocks_and_sync_edges" and merged.events:
+            # Binary class per event code, declared in the profile's cms block (an auditable assumption).
+            code_label = {str(k): int(v) for k, v in (align.get("code_label") or {}).items()}
+            try:
+                blocks, ainfo = cms.align_event_and_sync_blocks(
+                    merged.events, merged.fnirs_sync, merged.fnirs_fs,
+                    float(align["block_sec"]), float(align["sync_block_sec"]), code_label,
+                    n_blocks=align.get("n_blocks"))
+                rows, _ = cms.extract_block_windows(eeg_c, fn_c, blocks, sid)
+                mode = "block_locked"
+                info["alignment"] = {"status": "validated", **ainfo}
+            except cms.CMSError as exc:
+                info["alignment"] = {"status": "failed", "reason": str(exc), **exc.detail}
+                combined.warnings.append(
+                    f"Block alignment failed ({exc}); windows are taken over the whole recording "
+                    "assuming the EEG and fNIRS files start together, and are not labelled.")
+        if rows is None:
+            rows, _ = cms.extract_continuous_windows(eeg_c, fn_c, sid)
+        info["windowing"] = mode
+        if not rows:
+            return self._refusal("too_short", "The recording is too short for one 10 s window.",
+                                 {"window_sec": cms.WINDOW_SEC}, mapping_report=combined)
+        if max_windows and len(rows) > max_windows:
+            rows = rows[:max_windows]
+            combined.warnings.append(f"Limited to the first {max_windows} windows of the recording.")
+        frame = pd.DataFrame(rows)
+        info["n_windows"] = int(len(frame))
+        combined.warnings.extend(merged.warnings)
+        combined.notes["common_montage_space"] = info
+        result = self._run_model(frame, combined, source=parsed[0], projection_reports=[], verdict="confident")
+        if result.get("ok"):
+            result["feature_space"] = info
+            result["window_meta"] = [{"trial_id": r["trial_id"], "window_start_sec": r["window_start_sec"]}
+                                     for r in rows]
+        return result
 
     # ── Model invocation (existing services, unchanged) ─────────────────────
 

@@ -1,0 +1,165 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{textcomp}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{TODO:} #1}}
+
+\begin{document}
+
+\title{<<TITLE>>: Quantifying Protocol-Induced Accuracy Inflation in Cross-Subject Evaluation}
+
+\author{
+<<AUTHORS>>
+}
+
+\maketitle
+
+\begin{abstract}
+Classifiers of mental workload from brain signals are often reported with accuracies above 90\,\%, yet models that must work on a new person rarely approach such values. We study this discrepancy on the public simultaneous EEG--fNIRS n-back dataset of 26 subjects. A compact dual-stream network with attention fusion, trained on 1,476 spectral and haemodynamic features per 10\,s window, reaches {{served.loso_acc|pct1}} accuracy under leave-one-subject-out (LOSO) evaluation and {{served.lockbox_acc|pct1}} on eight lockbox subjects evaluated once; every fold passes an automated leakage audit, and an independent retraining reproduces the result. A controlled campaign of {{campaign.n_arms|int}} variants, including convolutional encoders and domain-adversarial training, yields no improvement beyond one standard error, while removing deoxygenated-haemoglobin features or per-subject normalisation significantly degrades performance. Our main contribution is a controlled protocol study: holding the data (21,216 windows with 90\,\% overlap) and both a linear and a neural model fixed, we vary only the data split. Shuffling overlapping windows raises within-subject accuracy of the network to {{protocol.P3_within_window_shuffled.hybrid_mean|pct1}}, whereas keeping whole trials together lowers it to {{protocol.P4_within_trial_grouped.hybrid_mean|pct1}}, no better than LOSO. The apparent within-subject advantage is therefore produced by the protocol rather than by the model. We release the audit and protocol code with a deployed application so that each reported number can be traced to saved predictions.
+\end{abstract}
+
+\begin{IEEEkeywords}
+EEG, fNIRS, mental workload, cross-subject generalisation, data leakage, evaluation protocol, multimodal fusion
+\end{IEEEkeywords}
+
+\section{Introduction}
+Workload is the share of working-memory capacity a task demands at a given moment \cite{sweller1988}. It is usually assessed with questionnaires such as NASA-TLX \cite{hart1988}, which are retrospective and subjective. Physiological measures promise a continuous alternative. Electroencephalography (EEG) reflects load in frontal theta and parietal alpha power \cite{gevins1998,antonenko2010}, and functional near-infrared spectroscopy (fNIRS) tracks the slower prefrontal haemodynamic response \cite{ayaz2012,herff2014}. The two are complementary, and hybrid systems have been shown to outperform either modality alone \cite{fazli2012,aghajani2017}.
+
+For deployment, the relevant question is how well a model performs on a person it has never seen. Cross-subject decoding of physiological signals remains difficult because baselines and responses differ strongly between people \cite{saha2020,wu2022,zhou2022}. At the same time, many studies report within-subject or pooled results in which windows cut from the same recording appear in both training and test sets. With overlapping windows, such splits can leak nearly identical samples across the boundary \cite{li2021,roberts2017,kapoor2023}. Reported accuracies therefore mix two different quantities, and the size of the difference has rarely been measured with everything else held fixed.
+
+This paper makes the following contributions:
+\begin{itemize}
+\item \textbf{A controlled measurement of protocol-induced inflation} for EEG--fNIRS workload classification: on identical data and models, only the split changes, across five protocols from pooled window shuffling to LOSO.
+\item \textbf{A leakage-audited cross-subject benchmark} on the dataset of Shin et~al.\ \cite{shin2018}, with a lockbox evaluated once and an independent reproduction.
+\item \textbf{A documented negative result}: {{campaign.n_arms|int}} controlled variants and significant ablations that show which components matter.
+\end{itemize}
+
+\section{Related Work}
+\textit{Hybrid EEG--fNIRS.} Fazli et~al.\ \cite{fazli2012} combined EEG and NIRS classifiers at the decision level and improved motor-imagery accuracy, and Hong and Khan \cite{hong2017} surveyed feature- and decision-level fusion. For workload, Aghajani et~al.\ \cite{aghajani2017} and Liu et~al.\ \cite{liu2017} reported that hybrid feature sets outperform unimodal ones, mostly within subjects or with pooled participants.
+
+\textit{Deep models for EEG.} Shallow and deep convolutional networks \cite{schirrmeister2017} and EEGNet \cite{lawhern2018} learn features from raw signals; reviews note that their advantage over well-tuned linear models is small on small datasets and that protocols vary widely \cite{roy2019,lotte2018}.
+
+\textit{Cross-subject transfer.} Inter-subject variability is a central obstacle \cite{saha2020}. Transfer learning and domain-adversarial training (DANN) \cite{ganin2017} aim to learn subject-invariant representations \cite{wu2022}.
+
+\textit{Leakage and evaluation.} Kaufman et~al.\ \cite{kaufman2012} formalised leakage in data mining; Saeb et~al.\ \cite{saeb2017} showed that record-wise cross-validation overestimates accuracy for wearable data, Roberts et~al.\ \cite{roberts2017} gave guidance for structured data, and Li et~al.\ \cite{li2021} showed that block-design EEG classifiers can exploit temporal correlation. Kapoor and Narayanan \cite{kapoor2023} catalogued leakage across many fields, and Varoquaux \cite{varoquaux2018} showed that small test sets produce wide error bars. We apply these lessons to hybrid EEG--fNIRS workload decoding and measure the effect directly.
+
+\section{Methodology}
+\subsection{Data and Features}
+We use the n-back part of the open dataset of Shin et~al.\ \cite{shin2018}: 26 subjects, EEG from 30 channels at 200\,Hz and fNIRS from 36 channels at 10\,Hz. Trials of 0-back are labelled Low and 3-back High (2-back is excluded), giving 16 trials of 60\,s per subject. EEG is band-pass filtered to 0.5--45\,Hz and fNIRS to 0.01--0.1\,Hz with zero-phase third-order Butterworth filters, and EEG is epoched on the fNIRS markers so that both modalities cover the same interval.
+
+Each trial is cut into 10\,s windows. The primary set uses a 5\,s stride ({{data.windows_primary|int}} windows); a dense set uses a 1\,s stride ({{data.windows_dense|int}} windows, 90\,\% overlap between neighbours). Per window, EEG band powers (delta to gamma) and the engagement index $\beta/(\theta+\alpha)$ are computed with Welch's method on 2\,s sub-windows and summarised by mean, standard deviation and slope (540 features). For each fNIRS channel and chromophore (HbO, HbR), 13 statistics capture level, variability, shape and trend (936 features).
+
+\subsection{Normalisation}
+Each feature $j$ of subject $s$ is standardised with that subject's mean and standard deviation, computed from all of the subject's windows without labels:
+\begin{equation}
+z_{ij} = (x_{ij}-\mu_{s,j})/(\sigma_{s,j}+\epsilon).
+\end{equation}
+This step is transductive within a subject; in deployment it corresponds to a short unlabeled calibration recording, whose cost we measure. EEG values are then compressed with $\log(1+\max(x,0))$ and fNIRS values with $\mathrm{sign}(x)\log(1+|x|)$, and a robust (EEG) or standard (fNIRS) scaler is fitted on the training rows of each fold only.
+
+\subsection{Model}
+Each modality has an encoder: a linear projection to 96 units with batch normalisation \cite{ioffe2015}, ReLU and dropout, two residual blocks \cite{he2016}, and a projection to a 48-dimensional embedding ($\mathbf{e}$ for EEG, $\mathbf{f}$ for fNIRS). An attention-fusion block computes a sigmoid gate per modality from both embeddings,
+\begin{equation}
+\mathbf{g}_E=\sigma(W_E[\mathbf{e};\mathbf{f}]),\quad \mathbf{g}_F=\sigma(W_F[\mathbf{e};\mathbf{f}]),
+\end{equation}
+and projects $[\mathbf{g}_E\odot\mathbf{e};\mathbf{g}_F\odot\mathbf{f}]$ to 48 units, followed by a $48\to24\to2$ head (Fig.~\ref{fig:model}). The model has {{served.n_params|int}} parameters and is trained with class-weighted cross-entropy, AdamW \cite{loshchilov2019} (learning rate $3\times10^{-4}$, weight decay 0.01), input noise, and early stopping on the validation macro F1, where the validation set consists of held-out training subjects.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{d_model_architecture}
+\caption{Dual-stream network with attention fusion.}
+\label{fig:model}
+\end{figure}
+
+\subsection{Leakage Audit}
+Before any fold is trained, the framework asserts that training, validation and test indices are disjoint; that the held-out subject, its trials and its windows appear only in the test split; that no identical feature row crosses splits; that scalers were fitted on exactly the training rows; and that per-subject statistics can be recomputed from each subject's own rows. A failure aborts the run. Negative tests inject each kind of leak and confirm that the audit fails. All metrics are recomputed from saved predictions after each run.
+
+\section{Experimental Setup}
+\subsection{Cross-Subject Protocol}
+A seeded split assigns 18 subjects to a development pool and 8 to a lockbox. All design choices use 18-fold LOSO on the development pool. A candidate replaces the baseline only if its mean development macro F1 exceeds the baseline's by more than one standard error ({{dev.one_se_bar|f4}}); paired Wilcoxon signed-rank tests \cite{wilcoxon1945} compare candidates on identical folds. The final model is evaluated with 26-fold LOSO and once on the lockbox.
+
+\subsection{Protocol Study}
+To isolate the effect of the split, we fix the dense window set, the preprocessing and two models: a linear ensemble (fold-local selection of 50 features, soft vote of shrinkage LDA \cite{ledoit2004}, logistic regression and a linear SVM) and the network above (three seeds). Only the split varies (Fig.~\ref{fig:schematic}): P1 pooled stratified 5-fold over windows; P2 pooled 5-fold with whole trials grouped; P3 within-subject 5-fold over windows; P4 within-subject 4-fold with whole trials grouped; P5 LOSO. Grouped protocols assert that no trial or subject crosses the split. Within-subject accuracies are averaged over subjects and compared per subject with the Wilcoxon test.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{f_protocol_schematic}
+\caption{The five protocols, shown on two subjects with four trials of overlapping windows each (blue: training, orange: test, grey: unused).}
+\label{fig:schematic}
+\end{figure}
+
+\subsection{Metrics and Implementation}
+We report accuracy, macro F1 and ROC-AUC as mean $\pm$ standard deviation over held-out subjects. Experiments use PyTorch \cite{paszke2019} and scikit-learn \cite{pedregosa2011}; attributions use SHAP \cite{lundberg2017} and integrated gradients \cite{sundararajan2017}. The served model runs on a CPU behind a FastAPI service with a median single-prediction latency of {{demo.predict_ms_median|f1}}\,ms.
+
+\section{Results and Discussion}
+\subsection{Cross-Subject Performance}
+Table~\ref{tab:main} summarises the final model. LOSO and lockbox agree within one percentage point, so the development process did not overfit its own subjects, and a retraining from scratch reached {{rerun.BASELINE_loso26.acc|pct1}} (LOSO) and {{rerun.BASELINE_lockbox.acc|pct1}} (lockbox). Accuracy is above chance for the group (one-sided Wilcoxon over subjects, $p={{served.vs_chance_wilcoxon_p|tp}}$) but varies from {{served.per_subject_worst|pct1}} to {{served.per_subject_best|pct1}} across people, with {{served.n_subjects_below_chance|int}} subjects below chance. High load is recognised less reliably than Low load (recall {{served.recall_high|pct1}} vs {{served.recall_low|pct1}}).
+
+\begin{table}[t]
+\centering
+\caption{Cross-subject performance of the final model}
+\label{tab:main}
+\begin{tabular}{lccc}
+\toprule
+Evaluation & Accuracy & Macro F1 & AUC \\
+\midrule
+26-fold LOSO & {{served.loso_acc|pct1}} $\pm$ {{served.loso_acc_std|pct1}} & {{served.loso_f1|f3}} & {{served.loso_auc|f3}} \\
+Lockbox (8 subjects) & {{served.lockbox_acc|pct1}} $\pm$ {{served.lockbox_acc_std|pct1}} & {{served.lockbox_f1|f3}} & {{served.lockbox_auc|f3}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Controlled Campaign and Ablations}
+None of the {{campaign.n_arms|int}} arms exceeded the acceptance threshold. The best, a wider projection layer, gained {{ablation.S5_proj192.delta|f3}} macro F1 ($p={{ablation.S5_proj192.p|tp}}$) with 2.5 times the parameters, and the final candidate was indistinguishable from the baseline on the lockbox ($p={{rerun.D2_vs_base_lockbox_wilcoxon_p|tp}}$). Ablations were more informative (Fig.~\ref{fig:ablation}): removing HbR features changed macro F1 by {{ablation.S10_no_hbr.delta|sf3}} ($p={{ablation.S10_no_hbr.p|tp}}$) and removing per-subject normalisation by {{ablation.S10_no_subject_norm.delta|sf3}} ($p={{ablation.S10_no_subject_norm.p|tp}}$); estimating the subject statistics from only 30 calibration windows cost {{ablation.S10_calibration_norm.delta|sf3}} (not significant). Convolution over the channel axis, whose order carries no spatial meaning, lowered F1 by 0.09--0.17, and DANN was neutral at $\lambda=0.1$ and harmful at larger weights. A logistic probe recovered subject identity from the embeddings with {{probe.baseline|pct1}} accuracy without DANN and {{probe.dann|pct1}} with it (chance {{probe.chance|pct1}}), indicating that adversarial training did not remove subject information.
+
+SHAP attributes {{shap.fnirs_share|pct1}} of the decision to fNIRS features, split almost evenly between HbR and HbO, whereas the attention gates weight EEG and fNIRS {{attention.eeg_share|pct0}}/{{attention.fnirs_share|pct0}}. Gate values measure how embeddings are scaled, not how much the output depends on them, and should not be read as feature importance.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{f_ablation}
+\caption{Change in development macro F1 relative to the baseline (18 paired folds); orange bars are significant at $p<0.05$.}
+\label{fig:ablation}
+\end{figure}
+
+\subsection{Protocol Study}
+Table~\ref{tab:protocol} and Fig.~\ref{fig:protocol} show the central result. When windows of one trial can fall on both sides of the split (P1, P3), both models score far above their cross-subject level. As soon as trials are kept together (P2, P4), the advantage disappears, even when the model is trained on the test person's own data (P4). Over 26 subjects, P3 exceeds P4 by {{protocol.diff.P3_vs_P4.hybrid_mean|pp}} points for the network ($p\le{{protocol.maxp.P3_vs_P4|tp}}$ for every model and seed), while P4 and P5 differ by {{protocol.diff.P4_vs_P5.hybrid_mean|spp}} points (largest $p={{protocol.maxp.P4_vs_P5|tp}}$).
+
+\begin{table}[t]
+\centering
+\caption{Accuracy under five protocols on identical data (21,216 windows); network: mean $\pm$ SD over three seeds}
+\label{tab:protocol}
+\begin{tabular}{lcc}
+\toprule
+Protocol & Linear & Network \\
+\midrule
+P1 pooled, shuffled & {{protocol.P1_pooled_window_shuffled.linear|pct1}} & {{protocol.P1_pooled_window_shuffled.hybrid_mean|pct1}} $\pm$ {{protocol.P1_pooled_window_shuffled.hybrid_seed_std|pct1}} \\
+P2 pooled, trial-grouped & {{protocol.P2_pooled_trial_grouped.linear|pct1}} & {{protocol.P2_pooled_trial_grouped.hybrid_mean|pct1}} $\pm$ {{protocol.P2_pooled_trial_grouped.hybrid_seed_std|pct1}} \\
+P3 within, shuffled & {{protocol.P3_within_window_shuffled.linear|pct1}} & {{protocol.P3_within_window_shuffled.hybrid_mean|pct1}} $\pm$ {{protocol.P3_within_window_shuffled.hybrid_seed_std|pct1}} \\
+P4 within, trial-grouped & {{protocol.P4_within_trial_grouped.linear|pct1}} & {{protocol.P4_within_trial_grouped.hybrid_mean|pct1}} $\pm$ {{protocol.P4_within_trial_grouped.hybrid_seed_std|pct1}} \\
+P5 LOSO & {{protocol.P5_loso.linear|pct1}} & {{protocol.P5_loso.hybrid_mean|pct1}} $\pm$ {{protocol.P5_loso.hybrid_seed_std|pct1}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{f_protocol_results}
+\caption{Test accuracy of both models under the five protocols.}
+\label{fig:protocol}
+\end{figure}
+
+The mechanism is direct: with a 1\,s stride, a test window shares 9\,s of its signal with a neighbour in the training set, so the classifier can match it to its trial, and the trial carries the label. The comparison also explains a discrepancy in our own development, where an exploratory within-subject experiment had reported 93--98\,\%. Results obtained with window-level splits should be compared with P1 or P3, not with LOSO.
+
+\subsection{Limitations}
+The study uses one dataset and task, and a binary label. Per-subject normalisation requires unlabeled data from the test person. With 26 subjects, differences of one or two points cannot be resolved \cite{varoquaux2018}. The original directory of the headline run is not in the archive; its numbers come from the frozen evaluation files and are confirmed by the independent retraining.
+
+\section{Conclusion and Future Work}
+On simultaneous EEG--fNIRS n-back data, a leakage-audited dual-stream network reaches about {{served.loso_acc|pct0}} accuracy on unseen people, and no architectural change we tested improves on it. Holding data and models fixed, we showed that the high within-subject accuracies obtained with shuffled overlapping windows are an artefact of the split and vanish when whole trials are held out. We recommend that studies report the unit held out in testing (window, trial, session or subject) alongside accuracy. Future work will test few-shot calibration under trial-grouped evaluation, self-supervised encoders on raw signals, and transfer to other datasets and wearable devices.
+
+<<BIBLIOGRAPHY>>
+
+\end{document}

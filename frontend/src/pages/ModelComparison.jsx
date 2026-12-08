@@ -1,9 +1,5 @@
+import { Link } from "react-router-dom";
 import {
-  RadarChart,
-  Radar,
-  PolarGrid,
-  PolarAngleAxis,
-  PolarRadiusAxis,
   BarChart,
   Bar,
   XAxis,
@@ -111,40 +107,6 @@ const MODELS = [
   },
 ];
 
-const radarData = [
-  {
-    metric: "Test Accuracy",
-    fullMark: 100,
-    hybrid_cnn_lstm: 63.09,
-    fast_linear_ensemble: 61.78,
-    hybrid_kbest_pca_lda: 61.60,
-    hybrid_deep_rf: 62.25,
-  },
-  {
-    metric: "Train Accuracy",
-    fullMark: 100,
-    hybrid_cnn_lstm: 80.0,
-    fast_linear_ensemble: 66.43,
-    hybrid_kbest_pca_lda: 65.51,
-    hybrid_deep_rf: 90.8,
-  },
-  {
-    metric: "Generalization",
-    fullMark: 100,
-    hybrid_cnn_lstm: Math.max(0, 100 - 16.91 * 2.5),
-    fast_linear_ensemble: Math.max(0, 100 - 4.65 * 2.5),
-    hybrid_kbest_pca_lda: Math.max(0, 100 - 3.91 * 2.5),
-    hybrid_deep_rf: Math.max(0, 100 - 28.55 * 2.5),
-  },
-  {
-    metric: "Feature Efficiency",
-    fullMark: 100,
-    hybrid_cnn_lstm: 30,
-    fast_linear_ensemble: 95,
-    hybrid_kbest_pca_lda: 98,
-    hybrid_deep_rf: 92,
-  },
-];
 
 const barData = MODELS.map((m) => ({
   name: m.label,
@@ -425,25 +387,6 @@ export default function ModelComparison() {
         </div>
       </div>
 
-      <div className="card" style={{ marginBottom: 20 }}>
-        <h2 style={{ marginBottom: 4 }}>Multi-Dimensional Profile</h2>
-        <p className="card-sub" style={{ marginBottom: 16 }}>
-          Each axis is normalised so that a larger polygon area means better overall performance.
-          "Generalization" and "Feature Efficiency" reward models with small overfit gaps and fewer features.
-        </p>
-        <ResponsiveContainer width="100%" height={420}>
-          <RadarChart data={radarData} outerRadius={150} margin={{ top: 10, right: 30, bottom: 10, left: 30 }}>
-            <PolarGrid stroke="var(--border)" />
-            <PolarAngleAxis dataKey="metric" tick={{ fontSize: 12, fill: "var(--ink-2)", fontFamily: "var(--font-sans)" }} />
-            <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
-            {MODELS.map((m) => (
-              <Radar key={m.id} name={m.label} dataKey={m.id} stroke={m.color} fill={m.color} fillOpacity={0.08} strokeWidth={2} />
-            ))}
-            <Legend wrapperStyle={{ fontSize: 12, paddingTop: 8 }} formatter={(v) => <span style={{ color: "var(--ink-2)" }}>{v}</span>} />
-            <Tooltip contentStyle={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: "var(--r)", fontSize: 13 }} />
-          </RadarChart>
-        </ResponsiveContainer>
-      </div>
 
       <div className="grid grid-3" style={{ marginBottom: 28 }}>
         {[
@@ -621,92 +564,15 @@ export default function ModelComparison() {
         </div>
       </div>
 
-      {/* ── WHY CROSS-SUBJECT IS BETTER THAN WITHIN-SUBJECT ─────────────── */}
-      <div
-        className="card"
-        style={{
-          marginBottom: 28,
-          borderLeft: "4px solid #10b981",
-          background: "linear-gradient(180deg, var(--surface) 0%, var(--paper) 100%)",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 8 }}>
-          <span style={{ fontSize: "1.4rem" }}>🎯</span>
-          <div>
-            <div className="eyebrow eyebrow--accent" style={{ marginBottom: 2 }}>
-              Scientific Validity & Clinical Value
-            </div>
-            <h3 style={{ margin: 0, fontSize: "1.15rem" }}>
-              Why Cross-Subject (LOSO) Testing is Superior to Within-Subject Testing
-            </h3>
-          </div>
-        </div>
-
-        <p style={{ fontSize: "0.88rem", color: "var(--ink-2)", lineHeight: 1.6, marginBottom: 16 }}>
-          While <strong>Within-Subject</strong> tests achieve spectacular headline numbers (<strong>93%–96%</strong>), <strong>Cross-Subject (Leave-One-Subject-Out)</strong> is the gold standard of neurotechnology and machine learning. Here is why cross-subject testing is scientifically superior and practically necessary:
-        </p>
-
-        <div className="grid grid-3" style={{ gap: 14, marginBottom: 16 }}>
-          <div style={{ background: "var(--surface)", padding: "14px 16px", borderRadius: "var(--r-sm)", border: "1px solid var(--border)" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-              <span style={{ fontSize: "1.1rem" }}>⚡</span>
-              <strong style={{ fontSize: "0.88rem", color: "var(--ink)" }}>1. Zero Calibration (Plug-and-Play)</strong>
-            </div>
-            <p style={{ fontSize: "0.82rem", margin: 0, color: "var(--ink-2)", lineHeight: 1.55 }}>
-              In real-world settings (e.g., cockpits, operating rooms, or consumer wearables), a user cannot spend 30–45 minutes performing stressful calibration tasks before the headset can be used. Cross-subject validation measures true <em>zero-shot deployment</em> on a new person with zero personal training data.
-            </p>
-          </div>
-
-          <div style={{ background: "var(--surface)", padding: "14px 16px", borderRadius: "var(--r-sm)", border: "1px solid var(--border)" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-              <span style={{ fontSize: "1.1rem" }}>🧬</span>
-              <strong style={{ fontSize: "0.88rem", color: "var(--ink)" }}>2. True Neural Biomarkers vs. Fingerprinting</strong>
-            </div>
-            <p style={{ fontSize: "0.82rem", margin: 0, color: "var(--ink-2)", lineHeight: 1.55 }}>
-              Within-subject classifiers frequently cheat by memorizing static anatomical artifacts — skull thickness, optode contact impedance, hair density, and baseline vascular tone. Cross-subject LOSO forces the algorithm to discover invariant neurovascular dynamics that generalize across distinct human brains.
-            </p>
-          </div>
-
-          <div style={{ background: "var(--surface)", padding: "14px 16px", borderRadius: "var(--r-sm)", border: "1px solid var(--border)" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-              <span style={{ fontSize: "1.1rem" }}>🛡️</span>
-              <strong style={{ fontSize: "0.88rem", color: "var(--ink)" }}>3. Eliminates Data Leakage & False Claims</strong>
-            </div>
-            <p style={{ fontSize: "0.82rem", margin: 0, color: "var(--ink-2)", lineHeight: 1.55 }}>
-              Randomly shuffling continuous EEG/fNIRS time windows within subjects introduces strong temporal autocorrelation and identity leakage across train and test sets. Cross-subject LOSO completely isolates the held-out subject, providing a leak-free, clinically reproducible benchmark.
-            </p>
-          </div>
-        </div>
-
-        <div
-          style={{
-            background: "rgba(16, 185, 129, 0.08)",
-            border: "1px solid rgba(16, 185, 129, 0.25)",
-            borderRadius: "var(--r-sm)",
-            padding: "10px 14px",
-            fontSize: "0.82rem",
-            color: "var(--ink-2)",
-            display: "flex",
-            alignItems: "center",
-            gap: 10,
-          }}
-        >
-          <span style={{ color: "#10b981", fontWeight: 700, fontSize: "0.85rem", whiteSpace: "nowrap" }}>Key Takeaway:</span>
-          <span>
-            A <strong>63% cross-subject model</strong> that works reliably on anyone without setup is infinitely more valuable for practical deployment than a <strong>95% within-subject model</strong> that fails the moment an un-calibrated user puts on the device.
-          </span>
-        </div>
-      </div>
 
       <div className="eyebrow" style={{ marginBottom: 16 }}>Model Deep-Dives</div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(340px, 1fr))", gap: 18, marginBottom: 28 }}>
         {MODELS.map((m) => (<ModelCard key={m.id} model={m} />))}
       </div>
 
-      <div className="note plain" style={{ marginTop: 8, fontSize: "0.84rem" }}>
-        <strong>Evaluation protocol:</strong> Every result uses strict Leave-One-Subject-Out (LOSO)
-        cross-validation on the TU Berlin / Shin n-back dataset (26 subjects). The test subject data
-        is never seen during feature selection, scaling, or model training.
+      <div className="next-step">
+        <p>Next: run the served model yourself on a window it has never seen.</p>
+        <Link to="/live" className="btn-lg btn-solid">Try a live prediction</Link>
       </div>
     </div>
   );

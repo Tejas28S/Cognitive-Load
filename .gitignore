@@ -22,6 +22,11 @@ outputs/
 !serving_3class/
 !serving_3class/**
 
+# Cross-dataset (Common Montage Space) bundle, used by /api/predict/universal
+# for datasets whose montage does not match TU Berlin (cross_dataset/train_cms.py).
+!serving_common/
+!serving_common/**
+
 # Frontend build tooling
 node_modules/
 frontend/dist/
@@ -52,3 +57,6 @@ ZDATASET/
 frontend/test-results/
 frontend/playwright-report/
 frontend/blob-report/
+
+# Raw screen-capture intermediates (demo.mp4 is the deliverable)
+December Submission/work/video_raw/

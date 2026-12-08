@@ -1,0 +1,215 @@
+[
+ {
+  "key": "sweller1988",
+  "title": "Cognitive load during problem solving: Effects on learning",
+  "doi": "10.1207/s15516709cog1202_4"
+ },
+ {
+  "key": "hart1988",
+  "title": "Development of NASA-TLX (Task Load Index): Results of Empirical and Theoretical Research",
+  "doi": "10.1016/S0166-4115(08)62386-9",
+  "ieee_override": "S. G. Hart and L. E. Staveland, “Development of NASA-TLX (Task Load Index): Results of empirical and theoretical research,” in Human Mental Workload, P. A. Hancock and N. Meshkati, Eds. Amsterdam, The Netherlands: North-Holland (Elsevier), 1988, pp. 139–183, doi: 10.1016/S0166-4115(08)62386-9."
+ },
+ {
+  "key": "kirchner1958",
+  "title": "Age differences in short-term retention of rapidly changing information",
+  "doi": "10.1037/h0043688"
+ },
+ {
+  "key": "owen2005",
+  "title": "N-back working memory paradigm: A meta-analysis of normative functional neuroimaging studies",
+  "doi": "10.1002/hbm.20131"
+ },
+ {
+  "key": "gevins1998",
+  "title": "Monitoring Working Memory Load during Computer-Based Tasks with EEG Pattern Recognition Methods",
+  "doi": "10.1518/001872098779480578"
+ },
+ {
+  "key": "antonenko2010",
+  "title": "Using Electroencephalography to Measure Cognitive Load",
+  "doi": "10.1007/s10648-010-9130-y"
+ },
+ {
+  "key": "scholkmann2014",
+  "title": "A review on continuous wave functional near-infrared spectroscopy and imaging instrumentation and methodology",
+  "doi": "10.1016/j.neuroimage.2013.05.004"
+ },
+ {
+  "key": "ayaz2012",
+  "title": "Optical brain monitoring for operator training and mental workload assessment",
+  "doi": "10.1016/j.neuroimage.2011.06.023"
+ },
+ {
+  "key": "herff2014",
+  "title": "Mental workload during n-back task—quantified in the prefrontal cortex using fNIRS",
+  "doi": "10.3389/fnhum.2013.00935"
+ },
+ {
+  "key": "fishburn2014",
+  "title": "Sensitivity of fNIRS to cognitive state and load",
+  "doi": "10.3389/fnhum.2014.00076"
+ },
+ {
+  "key": "shin2018",
+  "title": "Simultaneous acquisition of EEG and NIRS during cognitive tasks for an open access dataset",
+  "doi": "10.1038/sdata.2018.3"
+ },
+ {
+  "key": "fazli2012",
+  "title": "Enhanced performance by a hybrid NIRS–EEG brain computer interface",
+  "doi": "10.1016/j.neuroimage.2011.07.084"
+ },
+ {
+  "key": "hong2017",
+  "title": "Hybrid Brain–Computer Interface Techniques for Improved Classification Accuracy and Increased Number of Commands: A Review",
+  "doi": "10.3389/fnbot.2017.00035"
+ },
+ {
+  "key": "aghajani2017",
+  "title": "Measuring Mental Workload with EEG+fNIRS",
+  "doi": "10.3389/fnhum.2017.00359"
+ },
+ {
+  "key": "liu2017",
+  "title": "Multisubject “Learning” for Mental Workload Classification Using Concurrent EEG, fNIRS, and Physiological Measures",
+  "doi": "10.3389/fnhum.2017.00389"
+ },
+ {
+  "key": "zhou2022",
+  "title": "Cognitive Workload Recognition Using EEG Signals and Machine Learning: A Review",
+  "doi": "10.1109/TCDS.2021.3090217"
+ },
+ {
+  "key": "lotte2018",
+  "title": "A review of classification algorithms for EEG-based brain–computer interfaces: a 10 year update",
+  "doi": "10.1088/1741-2552/aab2f2"
+ },
+ {
+  "key": "schirrmeister2017",
+  "title": "Deep learning with convolutional neural networks for EEG decoding and visualization",
+  "doi": "10.1002/hbm.23730"
+ },
+ {
+  "key": "lawhern2018",
+  "title": "EEGNet: a compact convolutional neural network for EEG-based brain–computer interfaces",
+  "doi": "10.1088/1741-2552/aace8c"
+ },
+ {
+  "key": "roy2019",
+  "title": "Deep learning-based electroencephalography analysis: a systematic review",
+  "doi": "10.1088/1741-2552/ab260c"
+ },
+ {
+  "key": "saha2020",
+  "title": "Intra- and Inter-subject Variability in EEG-Based Sensorimotor Brain Computer Interface: A Review",
+  "doi": "10.3389/fncom.2019.00087"
+ },
+ {
+  "key": "wu2022",
+  "title": "Transfer Learning for EEG-Based Brain–Computer Interfaces: A Review of Progress Made Since 2016",
+  "doi": "10.1109/TCDS.2020.3007453"
+ },
+ {
+  "key": "ganin2017",
+  "title": "Domain-Adversarial Training of Neural Networks",
+  "doi": "10.1007/978-3-319-58347-1_10"
+ },
+ {
+  "key": "kaufman2012",
+  "title": "Leakage in data mining",
+  "doi": "10.1145/2382577.2382579",
+  "ieee_override": "S. Kaufman, S. Rosset, C. Perlich, and O. Stitelman, “Leakage in data mining: Formulation, detection, and avoidance,” ACM Transactions on Knowledge Discovery from Data, vol. 6, no. 4, pp. 1–21, Dec. 2012, doi: 10.1145/2382577.2382579."
+ },
+ {
+  "key": "saeb2017",
+  "title": "The need to approximate the use-case in clinical machine learning",
+  "doi": "10.1093/gigascience/gix019"
+ },
+ {
+  "key": "li2021",
+  "title": "The Perils and Pitfalls of Block Design for EEG Classification Experiments",
+  "doi": "10.1109/TPAMI.2020.2973153"
+ },
+ {
+  "key": "roberts2017",
+  "title": "Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
+  "doi": "10.1111/ecog.02881"
+ },
+ {
+  "key": "kapoor2023",
+  "title": "Leakage and the reproducibility crisis in machine-learning-based science",
+  "doi": "10.1016/j.patter.2023.100804"
+ },
+ {
+  "key": "varoquaux2018",
+  "title": "Cross-validation failure: Small sample sizes lead to large error bars",
+  "doi": "10.1016/j.neuroimage.2017.06.061"
+ },
+ {
+  "key": "he2016",
+  "title": "Deep Residual Learning for Image Recognition",
+  "doi": "10.1109/CVPR.2016.90"
+ },
+ {
+  "key": "ioffe2015",
+  "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+  "doi": "10.48550/arXiv.1502.03167"
+ },
+ {
+  "key": "loshchilov2019",
+  "title": "Decoupled Weight Decay Regularization",
+  "doi": "10.48550/arXiv.1711.05101"
+ },
+ {
+  "key": "ledoit2004",
+  "title": "A well-conditioned estimator for large-dimensional covariance matrices",
+  "doi": "10.1016/S0047-259X(03)00096-4"
+ },
+ {
+  "key": "breiman2001",
+  "title": "Random Forests",
+  "doi": "10.1023/A:1010933404324"
+ },
+ {
+  "key": "wilcoxon1945",
+  "title": "Individual Comparisons by Ranking Methods",
+  "doi": "10.2307/3001968",
+  "ieee_override": "F. Wilcoxon, “Individual comparisons by ranking methods,” Biometrics Bulletin, vol. 1, no. 6, pp. 80–83, Dec. 1945, doi: 10.2307/3001968."
+ },
+ {
+  "key": "lundberg2017",
+  "title": "A Unified Approach to Interpreting Model Predictions",
+  "doi": "10.48550/arXiv.1705.07874"
+ },
+ {
+  "key": "sundararajan2017",
+  "title": "Axiomatic Attribution for Deep Networks",
+  "doi": "10.48550/arXiv.1703.01365"
+ },
+ {
+  "key": "lakshminarayanan2017",
+  "title": "Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles",
+  "doi": "10.48550/arXiv.1612.01474"
+ },
+ {
+  "key": "pedregosa2011",
+  "title": "Scikit-learn: Machine Learning in Python",
+  "doi": "10.48550/arXiv.1201.0490"
+ },
+ {
+  "key": "paszke2019",
+  "title": "PyTorch: An Imperative Style, High-Performance Deep Learning Library",
+  "doi": "10.48550/arXiv.1912.01703"
+ },
+ {
+  "key": "yerkes1908",
+  "title": "The relation of strength of stimulus to rapidity of habit-formation",
+  "doi": "10.1002/cne.920180503"
+ },
+ {
+  "key": "chen2023stroop",
+  "title": "Open access dataset integrating EEG and fNIRS during Stroop tasks",
+  "doi": "10.1038/s41597-023-02524-1"
+ }
+]

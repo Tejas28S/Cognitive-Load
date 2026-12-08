@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useEffect, useMemo, useState } from "react";
 import {
   Bar,
@@ -249,6 +250,11 @@ export default function Dashboard() {
         <CohortBand folds={folds} cohort={cohort} chance={chance} colors={c} />
 
         <BundlesBand binary={metrics} threeClass={threeClass} />
+
+        <div className="next-step">
+          <p>Next: how this model compares with three other architectures under the same protocol.</p>
+          <Link to="/compare" className="btn-lg btn-solid">See the model comparison</Link>
+        </div>
       </div>
     </div>
   );
@@ -950,7 +956,7 @@ function LedgerRow({ name, why, verdict, tone }) {
         <div className="name">{name}</div>
         <div className="why">{why}</div>
       </div>
-      <span className={`verdict ${tone}`}>{verdict}</span>
+      <span className={`ledger-pill ${tone}`}>{verdict}</span>
     </div>
   );
 }

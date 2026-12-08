@@ -1,0 +1,65 @@
+{
+  "timestamp": "2026-12-04 14:28:16",
+  "base": "http://127.0.0.1:8000",
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "health",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "model config",
+      "ok": true,
+      "detail": "15 keys"
+    },
+    {
+      "name": "model metrics",
+      "ok": true,
+      "detail": "1444 bytes"
+    },
+    {
+      "name": "confusion matrix",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "name": "/api/explainability/shap",
+      "ok": true,
+      "detail": "8633 bytes"
+    },
+    {
+      "name": "/api/explainability/attention",
+      "ok": true,
+      "detail": "411 bytes"
+    },
+    {
+      "name": "demo subjects",
+      "ok": true,
+      "detail": "8 demo subjects"
+    },
+    {
+      "name": "single prediction (x n)",
+      "ok": true,
+      "detail": "label=High median=5.9 ms over 50"
+    },
+    {
+      "name": "session trend",
+      "ok": true,
+      "detail": "1275 windows in 3068 ms"
+    },
+    {
+      "name": "CSV upload (served template round-trip)",
+      "ok": true,
+      "detail": "3 template rows predicted in 104 ms"
+    },
+    {
+      "name": "CSV upload rejects missing columns",
+      "ok": true,
+      "detail": "rejected with HTTP 422 as expected"
+    }
+  ],
+  "predict_ms_median": 5.923299991991371,
+  "predict_ms_p95": 25.176500028464943,
+  "n_requests": 50
+}

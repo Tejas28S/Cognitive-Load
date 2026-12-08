@@ -490,6 +490,7 @@ class DatasetParser:
         )
         if sync is not None:
             rec.provenance["sync_available"] = True
+            rec.fnirs_sync = sync
         sync_spec = prof.get("synchronization") or {}
         if sync_spec.get("status") == "unvalidated":
             rec.warnings.append(
@@ -517,8 +518,10 @@ class DatasetParser:
             hbo = np.asarray(oxy.x, dtype=np.float32)
             hbr = np.asarray(deoxy.x, dtype=np.float32)
             fs = float(np.atleast_1d(oxy.fs).flat[0])
+            ofields = set(getattr(oxy, "_fieldnames", []) or [])
+            nirs_names = [str(c) for c in np.atleast_1d(oxy.clab)] if "clab" in ofields else []
             return CanonicalRecording(
-                hbo=hbo, hbr=hbr, fnirs_fs=fs,
+                hbo=hbo, hbr=hbr, fnirs_fs=fs, fnirs_channels=nirs_names,
                 provenance={"reader": "mat_bbci_nirs", "source_file": name,
                             "sample_rate_hz": fs,
                             "n_channels_in_file": int(hbo.shape[1]),

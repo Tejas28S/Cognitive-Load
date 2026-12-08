@@ -248,6 +248,8 @@ class CanonicalRecording:
     hbo: np.ndarray | None = None            # (samples, channels), micromolar
     hbr: np.ndarray | None = None
     fnirs_fs: float | None = None
+    fnirs_sync: np.ndarray | None = None     # analog sync trace on the fNIRS clock, if the file has one
+    fnirs_channels: list[str] = field(default_factory=list)  # optode-pair names, if known
 
     events: list[dict] = field(default_factory=list)        # {type, latency_sec, label}
     subject_id: str | None = None

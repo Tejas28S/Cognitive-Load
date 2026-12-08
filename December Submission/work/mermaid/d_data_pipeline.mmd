@@ -1,0 +1,11 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"15px","primaryColor":"#e8f1fc","primaryBorderColor":"#257de0","primaryTextColor":"#191919","lineColor":"#4d4d4d","secondaryColor":"#fdeee5","tertiaryColor":"#f5f5f5","clusterBkg":"#fafafa","clusterBorder":"#9c9c9c","actorBkg":"#e8f1fc","actorBorder":"#257de0","noteBkgColor":"#fff7e0","noteBorderColor":"#f2a600"}}}%%
+flowchart TB
+  subgraph SP["Signal processing"]
+    direction LR
+    A["Raw .mat files<br/>EEG 30 ch @ 200 Hz<br/>fNIRS 36 ch @ 10 Hz"] --> B["Band-pass filters<br/>EEG 0.5-45 Hz<br/>fNIRS 0.01-0.1 Hz"] --> C["Epoch on fNIRS markers<br/>60 s trials, 5 s baseline<br/>modalities aligned"] --> D["Sliding windows<br/>10 s length, 5 s stride<br/>(1 s for dense set)"]
+  end
+  subgraph FN["Features and normalisation"]
+    direction LR
+    E["Feature extraction<br/>EEG 540 = 30 ch x 6 x 3<br/>fNIRS 936 = 36 ch x 13 x 2"] --> F["Per-subject z-score<br/>label-free"] --> G["Log compression<br/>EEG log1p,<br/>fNIRS signed log1p"] --> H["Fold-local scalers<br/>fit on train rows only"] --> I["Dual-stream network<br/>Low / High"]
+  end
+  D --> E

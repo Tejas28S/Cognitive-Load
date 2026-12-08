@@ -1,0 +1,20 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"15px","primaryColor":"#e8f1fc","primaryBorderColor":"#257de0","primaryTextColor":"#191919","lineColor":"#4d4d4d","secondaryColor":"#fdeee5","tertiaryColor":"#f5f5f5","clusterBkg":"#fafafa","clusterBorder":"#9c9c9c","actorBkg":"#e8f1fc","actorBorder":"#257de0","noteBkgColor":"#fff7e0","noteBorderColor":"#f2a600"}}}%%
+sequenceDiagram
+  actor Analyst
+  participant UI as Upload page
+  participant API as FastAPI backend
+  participant US as UploadService
+  participant MS as ModelService
+  Analyst->>UI: choose CSV of extracted features
+  UI->>API: POST /api/predict/upload (multipart)
+  API->>US: validate_columns(columns)
+  alt required columns missing
+    US-->>API: list of missing columns
+    API-->>UI: 422 with explicit error
+  else schema valid
+    US->>US: preprocess(df): nan_to_num, per-subject z-score<br/>(global fallback flagged if no subject_id), log, scaler
+    US-->>API: feature matrix
+    API->>MS: predict_batch(rows)
+    MS-->>API: per-row labels + probabilities
+    API-->>UI: predictions + normalisation mode
+  end

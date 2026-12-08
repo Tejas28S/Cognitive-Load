@@ -43,6 +43,83 @@ function ClassDistribution({ dist, total, classNames = CLASS_NAMES }) {
   );
 }
 
+// The universal endpoint answers in its own shape (n_rows, distribution, row,
+// true_label as an index). Map it onto the shape the summary and table use.
+function adaptUniversal(data) {
+  const short = Object.keys(data.distribution || {});
+  return {
+    ...data,
+    universal: true,
+    classNames: short,
+    summary: {
+      rows_processed: data.n_rows,
+      accuracy_vs_uploaded_labels: data.accuracy_vs_uploaded_labels,
+      class_distribution: data.distribution,
+      unexpected_columns: [],
+    },
+    normalization: data.normalization_mode,
+    normalization_note:
+      data.normalization_mode === "per_subject"
+        ? null
+        : "No subject id was found, so the whole upload was normalised as one group.",
+    served_model_label: data.model_used_label || data.model_version,
+    predictions: (data.predictions || []).map((r) => ({
+      ...r,
+      row_index: r.row,
+      true_label_name: r.true_label == null ? null : short[r.true_label] ?? null,
+    })),
+  };
+}
+
+function RoutingSteps({ routing }) {
+  if (!routing || routing.length === 0) return null;
+  return (
+    <ol style={{ margin: "6px 0 0", paddingLeft: 18, fontSize: "0.85rem", color: "var(--ink-2)" }}>
+      {routing.map((s, i) => (
+        <li key={i} style={{ marginBottom: 4 }}>
+          <strong style={{ color: "var(--ink)" }}>{s.label}</strong>:{" "}
+          {s.outcome === "answered" ? "answered" : `declined (${s.message || s.error_code})`}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function UniversalDetails({ result }) {
+  const fs = result.feature_space;
+  const align = fs?.alignment;
+  const warnings = result.warnings || [];
+  return (
+    <div className="card" style={{ marginBottom: 20 }}>
+      <h2>Which model answered</h2>
+      <div style={{ display: "grid", gap: 6, marginBottom: 8 }}>
+        <Row label="Model used" value={result.model_used_label || result.model_version} />
+        <Row label="Coverage verdict" value={result.verdict} />
+        {result.source?.detected_dataset && <Row label="Detected dataset" value={result.source.detected_dataset} />}
+        {fs && <Row label="Feature space" value={`Common Montage Space (${fs.eeg_electrodes.length} EEG electrodes + prefrontal fNIRS)`} />}
+        {fs && <Row label="Windows" value={`${fs.n_windows} × ${fs.window_sec} s (${fs.windowing === "block_locked" ? "locked to task blocks" : "whole recording"})`} />}
+        {align && (
+          <Row
+            label="EEG–fNIRS alignment"
+            value={align.status === "validated"
+              ? `validated (block spacing agrees within ${align.max_gap_mismatch_sec} s)`
+              : "could not be validated"}
+          />
+        )}
+      </div>
+      <RoutingSteps routing={result.routing} />
+      {warnings.length > 0 && (
+        <details style={{ marginTop: 10, fontSize: "0.82rem" }}>
+          <summary className="muted" style={{ cursor: "pointer" }}>{warnings.length} note(s) from the ingestion layer</summary>
+          <ul style={{ paddingLeft: 18, color: "var(--ink-2)" }}>
+            {warnings.map((w, i) => <li key={i}>{w}</li>)}
+          </ul>
+        </details>
+      )}
+    </div>
+  );
+}
+
 export default function UploadData() {
   const { version, classNames } = useModelVersion();
   const [file, setFile] = useState(null);
@@ -119,15 +196,18 @@ export default function UploadData() {
     setResult(null);
     setReportRowIndex(null);
     try {
-      const data = await uploadUniversal(universalFiles, "", version);
-      setResult(data);
+      // "auto": the full-montage model first, then the cross-dataset model if the
+      // montage does not match. The response says which one answered.
+      const data = await uploadUniversal(universalFiles, "", "auto");
+      setResult(adaptUniversal(data));
     } catch (e) {
       const detail = e?.response?.data?.detail;
       if (detail && typeof detail === "object") {
         setError({
           message: detail.message,
-          missing: detail.missing_required || [],
+          missing: detail.missing_required || detail.detail?.missing_required || [],
           unexpected: detail.unexpected_columns || [],
+          routing: detail.routing || [],
         });
       } else {
         setError({ message: detail || e?.message || "Upload failed", missing: [], unexpected: [] });
@@ -147,10 +227,10 @@ export default function UploadData() {
         </p>
       </div>
 
-      <div style={{ display: "flex", gap: 16, marginBottom: 20 }}>
-        <button className={`btn ${uploadMode === 'csv' ? 'btn-solid' : 'btn-outline'}`} onClick={() => { setUploadMode('csv'); setResult(null); setError(null); }}>Upload Extracted CSV</button>
-        <button className={`btn ${uploadMode === 'mat' ? 'btn-solid' : 'btn-outline'}`} onClick={() => { setUploadMode('mat'); setResult(null); setError(null); }}>Upload Raw MATLAB (.mat)</button>
-        <button className={`btn ${uploadMode === 'universal' ? 'btn-solid' : 'btn-outline'}`} onClick={() => { setUploadMode('universal'); setResult(null); setError(null); }}>Upload Any Dataset (Universal)</button>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginBottom: 24 }}>
+        <button className={`btn ${uploadMode === 'csv' ? 'btn-solid' : 'btn-outline'}`} onClick={() => { setUploadMode('csv'); setResult(null); setError(null); }}>Feature CSV</button>
+        <button className={`btn ${uploadMode === 'mat' ? 'btn-solid' : 'btn-outline'}`} onClick={() => { setUploadMode('mat'); setResult(null); setError(null); }}>Raw .mat recording</button>
+        <button className={`btn ${uploadMode === 'universal' ? 'btn-solid' : 'btn-outline'}`} onClick={() => { setUploadMode('universal'); setResult(null); setError(null); }}>Any dataset</button>
       </div>
 
       {uploadMode === "csv" && (
@@ -327,7 +407,7 @@ export default function UploadData() {
 
       {uploadMode === "universal" && (
         <div className="note" style={{ marginBottom: 20 }}>
-          Upload data from <strong>any supported dataset</strong> (e.g. Stroop, Shin) in .csv, .mat, .edf, etc. format. The server will automatically detect the dataset profile and map the channels appropriately.
+          Upload data from <strong>any supported dataset</strong> (e.g. Stroop, TU Berlin) in .csv, .mat, .edf, etc. For a raw recording, select the EEG file and the fNIRS file together. The server detects the dataset and tries the full-montage model first; if the sensor layout does not match it, the <strong>cross-dataset model</strong> (trained on TU Berlin using only the 14 EEG electrodes and prefrontal fNIRS that most datasets share) answers instead. The result says which model was used.
         </div>
       )}
 
@@ -391,6 +471,7 @@ export default function UploadData() {
         <div className="card" style={{ borderColor: "#fca5a5", marginBottom: 20 }}>
           <h3 style={{ color: "#b91c1c", marginTop: 0 }}>Upload rejected</h3>
           <p style={{ color: "var(--ink-2)" }}>{error.message}</p>
+          <RoutingSteps routing={error.routing} />
           {error.missing.length > 0 && (
             <div>
               <div style={{ fontWeight: 600, fontSize: "0.85rem", marginBottom: 4 }}>
@@ -406,6 +487,7 @@ export default function UploadData() {
 
       {result && (
         <>
+          {result.universal && <UniversalDetails result={result} />}
           <div className="card" style={{ marginBottom: 20 }}>
             <h2>Summary</h2>
             <div className="grid grid-2" style={{ alignItems: "start" }}>
@@ -440,7 +522,7 @@ export default function UploadData() {
                   Predicted class distribution
                 </div>
                 <ClassDistribution
-                  classNames={classNames || undefined}
+                  classNames={(result?.universal ? result.classNames : classNames) || undefined}
                   dist={result.summary.class_distribution}
                   total={result.summary.rows_processed}
                 />
@@ -491,7 +573,7 @@ export default function UploadData() {
                         </span>
                       </td>
                       <td style={{ textAlign: "left" }}>
-                        <MiniProb probabilities={r.probabilities} classNames={classNames || undefined} />
+                        <MiniProb probabilities={r.probabilities} classNames={(result?.universal ? result.classNames : classNames) || undefined} />
                       </td>
                       <td
                         style={{

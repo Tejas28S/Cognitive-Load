@@ -105,10 +105,10 @@ export default function Landing() {
             }}
           >
             <Link
-              to="/workflow"
+              to="/dashboard"
               className="group inline-flex items-center gap-2.5 rounded-sm bg-accent px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-accent-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
             >
-              Explore the research
+              Open the dashboard
               <span
                 aria-hidden="true"
                 className="transition-transform duration-200 ease-signal group-hover:translate-x-1"
@@ -120,7 +120,7 @@ export default function Landing() {
               to="/live"
               className="inline-flex items-center gap-2 rounded-sm border border-line-strong bg-surface px-6 py-3.5 text-sm font-semibold text-ink transition-colors duration-200 hover:border-accent hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
             >
-              Try the live demo
+              Try a live prediction
             </Link>
           </motion.div>
 
@@ -197,49 +197,33 @@ export default function Landing() {
         <div className="mx-auto max-w-(--container-wrap) px-6">
           <div className="grid gap-x-16 gap-y-10 lg:grid-cols-12">
             <Reveal className="lg:col-span-4">
-              <p className="eyebrow-mono text-accent">Abstract</p>
+              <p className="eyebrow-mono text-accent">The project in brief</p>
               <h2 className="mt-4 font-display text-2xl font-semibold tracking-tight text-ink text-balance">
-                The result that matters is methodological
+                Two brain signals, one honest number
               </h2>
             </Reveal>
 
             <div className="space-y-6 text-lg text-ink-2 text-pretty lg:col-span-8">
               <Reveal delay={0.05}>
                 <p>
-                  Mental workload has a measurable neural signature. EEG follows
-                  the brain's electrical activity at millisecond resolution but
-                  is noisy; fNIRS tracks the slower hemodynamic response and is
-                  comparatively stable. The bet behind this project is that a
-                  model given both can lean on whichever is more informative at
-                  a given moment.
+                  EEG follows the brain's electrical activity at millisecond
+                  resolution but is noisy; fNIRS tracks the slower blood-oxygen
+                  response and is steadier. Two parallel encoders read{" "}
+                  {FEATURES.eeg.total} EEG and {FEATURES.fnirs.total} fNIRS
+                  features, an attention layer weighs the two, and a small
+                  classifier separates{" "}
+                  <span className="font-medium text-ink">low</span> from{" "}
+                  <span className="font-medium text-ink">high</span> load
+                  (0-back versus 3-back).
                 </p>
               </Reveal>
 
               <Reveal delay={0.1}>
                 <p>
-                  Two parallel encoders compress {FEATURES.eeg.total} EEG
-                  band-power features and {FEATURES.fnirs.total} fNIRS
-                  response-shape descriptors, an attention-gated fusion layer
-                  weighs the two streams, and a small classifier separates{" "}
-                  <span className="font-medium text-ink">low</span> from{" "}
-                  <span className="font-medium text-ink">high</span> cognitive
-                  load, operationalised as a 0-back versus 3-back task.
-                </p>
-              </Reveal>
-
-              <Reveal delay={0.15}>
-                <p>
-                  The central finding is not the score. It is that a
-                  conventional train/test split{" "}
-                  <span className="font-medium text-ink">
-                    leaks subject identity
-                  </span>
-                 , different trials from the same person land on both sides of
-                  the split, the model learns the person rather than the
-                  workload, and the reported number flatters itself. Evaluated
-                  the honest way, leaving out every subject in turn, performance
-                  drops substantially. This site reports the lower number, and
-                  shows the machinery built to keep it honest.
+                  Every score is measured on people the model has never seen,
+                  leaving each subject out in turn. A conventional split leaks
+                  subject identity and flatters the number; this site reports
+                  the lower, honest one.
                 </p>
               </Reveal>
 
@@ -299,14 +283,14 @@ export default function Landing() {
           <Reveal delay={0.15}>
             <div className="mt-16 flex flex-wrap items-center justify-between gap-6 border-t border-line pt-10">
               <p className="max-w-[48ch] text-base text-ink-2">
-                The full pipeline, from raw recordings through the leakage
-                audit to the decision gates, is laid out stage by stage.
+                Next: the dashboard, with the served model's results, where it
+                errs and which signal it relies on.
               </p>
               <Link
-                to="/workflow"
+                to="/dashboard"
                 className="group inline-flex items-center gap-2.5 rounded-sm bg-ink px-6 py-3.5 text-sm font-semibold text-paper transition-colors duration-200 hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-accent"
               >
-                Walk the pipeline
+                Open the dashboard
                 <span
                   aria-hidden="true"
                   className="transition-transform duration-200 ease-signal group-hover:translate-x-1"

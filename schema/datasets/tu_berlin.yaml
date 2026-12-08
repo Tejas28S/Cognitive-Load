@@ -39,6 +39,14 @@ fnirs:
   units: micromolar
   needs_beer_lambert: false
 
+# Common Montage Space: prefrontal fNIRS = the 16 optode pairs labelled AF*, AFp*, AFF*
+# (AF7 AFF5 AFp7 AF5h AFp3 AFF3h AF1 AFFz AFpz AF2 AFp4 AFF4h AF6h AFF6 AFp8 AF8).
+# NOTE: the EEG and NIRS files are on different clocks (session markers differ by
+# 12-24 s at the start and up to ~120 s later), so each modality must be cut at its
+# own markers; see cross_dataset/build_cms_features.py.
+cms:
+  prefrontal_channels: prefix
+
 labels:
   source: marker_file
   marker_file_pattern: "mrk_{task}.mat"

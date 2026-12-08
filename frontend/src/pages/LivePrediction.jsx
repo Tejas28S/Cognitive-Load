@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useRef, useState } from "react";
 import ProbabilityBars from "../components/ProbabilityBars";
 import ModalityContribution from "../components/ModalityContribution";
@@ -204,6 +205,14 @@ export default function LivePrediction() {
           version={version}
           classNames={active?.class_names}
         />
+      </div>
+
+      <div className="next-step">
+        <p>Next: run the model on your own recording or feature file, or play back a whole session.</p>
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+          <Link to="/upload" className="btn-lg btn-solid">Upload data</Link>
+          <Link to="/session" className="btn-lg btn-on-dark">Session trend</Link>
+        </div>
       </div>
     </div>
   );

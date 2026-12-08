@@ -1,0 +1,24 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"15px","primaryColor":"#e8f1fc","primaryBorderColor":"#257de0","primaryTextColor":"#191919","lineColor":"#4d4d4d","secondaryColor":"#fdeee5","tertiaryColor":"#f5f5f5","clusterBkg":"#fafafa","clusterBorder":"#9c9c9c","actorBkg":"#e8f1fc","actorBorder":"#257de0","noteBkgColor":"#fff7e0","noteBorderColor":"#f2a600"}}}%%
+flowchart LR
+  R(["Researcher"])
+  P(["Presenter / visitor"])
+  U(["Analyst with recordings"])
+  subgraph SYS["Cognitive-load estimation system"]
+    UC1(["Run leakage-audited LOSO experiment"])
+    UC2(["Verify a run from saved predictions"])
+    UC3(["Export frozen model to serving bundle"])
+    UC4(["Run live prediction on a demo window"])
+    UC5(["View session workload trend"])
+    UC6(["Upload feature CSV or raw .mat files"])
+    UC7(["Inspect metrics, SHAP, attention, run archive"])
+    UC8(["Export prediction report (PDF/PNG/JSON)"])
+  end
+  R --> UC1
+  R --> UC2
+  R --> UC3
+  P --> UC4
+  P --> UC5
+  P --> UC7
+  U --> UC6
+  U --> UC8
+  UC4 -. "includes" .-> UC8

@@ -89,6 +89,25 @@ labels:
   # 5s window would straddle trials, so epoching is trial-locked here.
   trial_epoch_sec: 2.0
 
+# Common Montage Space (ingestion/common_space.py): how this dataset feeds the
+# cross-dataset model in serving_common/ (trained on TU Berlin only).
+cms:
+  prefrontal_channels: all     # the 20 channels all lie over the prefrontal cortex
+  alignment:
+    method: event_blocks_and_sync_edges
+    # EEG: 4 blocks of 16 stimulus events (2 s each). fNIRS: the sync trace rises at
+    # every block start and end, 32.4 s apart. Accepted only when the block spacing
+    # agrees on both clocks within 1 s (17 of 21 subjects; see
+    # outputs/cross_dataset/build_log.json for the four that fail and why).
+    block_sec: 32.0
+    sync_block_sec: 32.4
+    n_blocks: 4
+    code_label: {"1": 0, "2": 1}   # 1 = neutral -> Low, 2 = incongruent -> High (assumption)
+    label_order_note: >
+      The event codes give the block order 1, 2, 1, 2 (N, I, N, I), while the dataset
+      description says N, N, I, I. The codes are used; the documented order is reported
+      as a sensitivity analysis in outputs/cross_dataset/stroop_zero_shot.json.
+
 # Synchronization between modalities. The fNIRS sync trace (column index 2) is
 # an ANALOG signal, not clean digital pulses — it needs threshold-based edge
 # detection to recover trial onsets on the fNIRS clock. Until that is validated
@@ -96,7 +115,7 @@ labels:
 # assumed correct.
 synchronization:
   method: analog_sync_trace_edge_detection
-  status: unvalidated
+  status: unvalidated        # for the full-montage path; the CMS path validates per upload (see cms.alignment)
   fallback: align_by_recording_start
   note: >
     EEG is ~243s (243080 samples @ 1000Hz), fNIRS ~240s (23992 @ 100Hz).

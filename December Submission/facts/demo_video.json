@@ -1,0 +1,47 @@
+{
+ "seconds": 136.9,
+ "frames": 4108,
+ "mb": 4.0,
+ "marks": [
+  [
+   1.1,
+   "title"
+  ],
+  [
+   10.2,
+   "overview"
+  ],
+  [
+   26.2,
+   "methodology"
+  ],
+  [
+   37.5,
+   "live"
+  ],
+  [
+   59.5,
+   "session"
+  ],
+  [
+   78.2,
+   "upload"
+  ],
+  [
+   102.1,
+   "evaluation"
+  ],
+  [
+   113.3,
+   "insights"
+  ],
+  [
+   120.7,
+   "result"
+  ],
+  [
+   136.5,
+   "end"
+  ]
+ ]
+}

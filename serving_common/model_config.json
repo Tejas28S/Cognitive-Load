@@ -1,0 +1,25 @@
+{
+  "model_type": "hybrid_cnn_lstm",
+  "n_eeg_features": 252,
+  "n_fnirs_features": 26,
+  "proj_dim": 96,
+  "enc_dim": 48,
+  "n_blocks": 2,
+  "encoder_dropout": 0.5,
+  "fusion_type": "attention",
+  "fc_units": [
+    48,
+    24
+  ],
+  "fc_dropout": 0.6,
+  "num_classes": 2,
+  "class_names": [
+    "Low",
+    "High"
+  ],
+  "served_model": "hybrid_cnn_lstm",
+  "feature_space": "common_montage_space",
+  "cms_version": 1,
+  "trained_on": "TU Berlin n-back, 26 subjects, 0-back vs 3-back",
+  "seed": 42
+}

@@ -189,6 +189,43 @@ The serving layer is already bundle-driven (`UploadService` reads its column
 list and scalers from `feature_schema.json` at runtime), so a new bundle needs
 no serving-code change.
 
+### Making a dataset predictable via the Common Montage Space
+
+Retraining per dataset (above) needs labelled data from that dataset. The other
+route, and the one the website now uses automatically, is the **cross-dataset
+model** in `serving_common/`. It is trained on TU Berlin only, on features that
+most EEG + fNIRS datasets can supply (`ingestion/common_space.py`):
+
+- **EEG:** 14 standard electrodes (Fp1, Fp2, T7, C3, Cz, C4, T8, P7, P3, Pz, P4,
+  P8, O1, O2), re-referenced to their common average → 252 features.
+- **fNIRS:** HbO and HbR averaged over the prefrontal channels → 26 features.
+- 10 s windows, 5 s stride; the fNIRS baseline is the 5 s before each window.
+
+`/api/predict/universal?version=auto` tries the full-montage model first and,
+when it refuses for coverage, the cross-dataset model. The response carries
+`model_used`, `routing` (each model tried and its outcome) and
+`feature_space` (windows, alignment status).
+
+To make a new dataset work with it, add a `cms` block to its profile:
+
+```yaml
+cms:
+  prefrontal_channels: all        # or: prefix (AF*/Fp* names) or a list of channel names
+  alignment:                      # optional: block-locked windows + labels from events
+    method: event_blocks_and_sync_edges
+    block_sec: 32.0               # task-block length
+    sync_block_sec: 32.4          # spacing of the start/end edges in the fNIRS sync trace
+    n_blocks: 4
+    code_label: {"1": 0, "2": 1}  # event code -> Low (0) / High (1): an explicit assumption
+```
+
+Without `alignment`, the recording is windowed end to end (no labels), assuming
+the two files start together, and a warning says so. A dataset that lacks any of
+the 14 electrodes, or has no fNIRS, is refused with the list of what is missing.
+
+Results on Stroop (zero-shot, trained on TU Berlin only) are in
+[`CROSS_DATASET_RESULTS.md`](CROSS_DATASET_RESULTS.md).
+
 ---
 
 ## Files in this layer
@@ -204,5 +241,8 @@ no serving-code change.
 | `ingestion/projection.py` | channel projection onto a bundle, coverage, verdicts |
 | `ingestion/features.py` | windowing bridge (reuses `backend/mat_extractor.py` maths) |
 | `ingestion/pipeline.py` | end-to-end orchestration |
+| `ingestion/common_space.py` | the Common Montage Space (cross-dataset features, block alignment) |
+| `cross_dataset/` | build CMS tables, train/export `serving_common/`, Stroop zero-shot test |
 | `predict.py` | CLI |
 | `tests/test_ingestion.py` | the suite guarding all of the above |
+| `tests/test_common_space.py` | CMS features, alignment, bundle and routing |

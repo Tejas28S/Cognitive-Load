@@ -16,7 +16,7 @@ import { test, expect, type ConsoleMessage, type Page } from "@playwright/test";
 const ROUTES = [
   { path: "/", name: "Landing", expect: /Reading mental workload/i },
   { path: "/dashboard", name: "Dashboard", expect: /Model dashboard/i },
-  { path: "/overview", name: "Overview", expect: /Reading mental workload|Performance Comparison/i },
+  { path: "/overview", name: "Overview (redirects to the dashboard)", expect: /Model dashboard/i },
   { path: "/workflow", name: "Workflow", expect: /From two brain signals/i },
   { path: "/methodology", name: "Methodology", expect: /Methodology/i },
   { path: "/live", name: "Live Prediction", expect: /./ },

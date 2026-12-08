@@ -1,0 +1,29 @@
+# Identity data for every ESA deliverable. ONE source of truth: the build scripts read this file.
+# Values marked "# CONFIRM" were taken from the repository (frontend/src/lib/team.ts or the
+# Phase-3 review deck) and must be confirmed by the team. Values that are "" are unknown and
+# appear in the documents as a visible TODO until filled. After editing, run:
+#     powershell -ExecutionPolicy Bypass -File scripts/build_all.ps1
+
+project_title: "Cognitive Load Estimation from EEG + fNIRS Signals using Hybrid Deep Learning"  # CONFIRM (Phase-3 Review-3 deck title)
+short_title: "Cognitive Load Estimation from EEG + fNIRS"                                      # running header / poster
+project_id: "PW26_CBH_03"  # shown on PPT title slide (same as the Team ID, confirmed 8 Dec 2026)
+team_id: "PW26_CBH_03"   # "Capstone Team Id" on report cover/certificate (from the team, 4 Dec 2026)
+guide:
+  name: "Prof. Chandravva Hebbi"   # CONFIRM (frontend/src/lib/team.ts ADVISORS)
+  designation: "Associate Professor"
+team:                               # names + SRNs confirmed by the team (4 Dec 2026); contributions still to confirm
+  - name: "Tejas S"
+    srn: "PES1UG23CS649"
+    contribution: "EEG/fNIRS fusion model and the leakage-audited LOSO evaluation protocol"   # CONFIRM
+  - name: "Tejas MS"
+    srn: "PES1UG23CS647"
+    contribution: "FastAPI serving layer that exposes the trained model and powers the live demo"   # CONFIRM
+  - name: "Tanisha Mangal"
+    srn: "PES1UG23CS634"
+    contribution: "React/TypeScript frontend, page structure and visual design system"   # CONFIRM
+  - name: "Skanda Prabhakar"
+    srn: "PES1UG23CS581"
+    contribution: "Data preprocessing and feature extraction from the raw EEG/fNIRS recordings"   # CONFIRM
+sponsor: ""
+target_venues: []          # conferences/journals targeted or already submitted to - team to decide
+semester_label: "August – Dec, 2026"

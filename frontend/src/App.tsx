@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Navigate, NavLink, Route, Routes, Link, useLocation } from "react-router-dom";
 import Landing from "./pages/Landing";
 import Dashboard from "./pages/Dashboard";
-import Overview from "./pages/Overview";
 import Workflow from "./pages/Workflow";
 import LivePrediction from "./pages/LivePrediction";
 import SessionTrend from "./pages/SessionTrend";
@@ -26,15 +25,19 @@ import NavDropdown from "./components/NavDropdown";
 const isMac =
   typeof navigator !== "undefined" && /mac/i.test(navigator.platform || "");
 
-// Reading order of the site:
-// Dashboard -> Overview -> Workflow -> Comparison -> Upload -> Methodology -> Assess (Live, Session) -> Evidence (Insights, Eval) -> About
-const ASSESS_ITEMS = [
-  { to: "/live", label: "Live Prediction", hint: "Run a held-out window, get a report" },
-  { to: "/session", label: "Session Trend", hint: "Play back a subject's trials" },
+// Reading order of the site, left to right: the brief (home), the dashboard,
+// how the candidate models compare, running a prediction, then the research
+// detail and the people behind it.
+const PREDICT_ITEMS = [
+  { to: "/live", label: "Live prediction", hint: "Classify a held-out window, get a report" },
+  { to: "/session", label: "Session trend", hint: "Play back one subject's session" },
+  { to: "/upload", label: "Upload data", hint: "Your own CSV, .mat or other dataset" },
 ];
-const EVIDENCE_ITEMS = [
-  { to: "/insights", label: "Model Insights", hint: "Confusion, SHAP, attention" },
-  { to: "/evaluation", label: "Evaluation", hint: "Full metrics for one training run" },
+const RESEARCH_ITEMS = [
+  { to: "/workflow", label: "Workflow", hint: "The pipeline, stage by stage" },
+  { to: "/methodology", label: "Methodology", hint: "Why leave-one-subject-out" },
+  { to: "/insights", label: "Model insights", hint: "Errors, SHAP and attention" },
+  { to: "/evaluation", label: "Evaluation", hint: "Every metric of one training run" },
 ];
 const ABOUT_ITEMS = [
   { to: "/about", label: "About", hint: "Motivation and working principles" },
@@ -61,13 +64,9 @@ export default function App() {
           </Link>
           <div className="nav-links">
             <NavLink to="/dashboard">Dashboard</NavLink>
-            <NavLink to="/overview">Overview</NavLink>
-            <NavLink to="/workflow">Workflow</NavLink>
-            <NavLink to="/compare">Comparison</NavLink>
-            <NavLink to="/upload">Upload</NavLink>
-            <NavLink to="/methodology">Methodology</NavLink>
-            <NavDropdown label="Assess" items={ASSESS_ITEMS} />
-            <NavDropdown label="Evidence" items={EVIDENCE_ITEMS} />
+            <NavLink to="/compare">Model comparison</NavLink>
+            <NavDropdown label="Predict" items={PREDICT_ITEMS} />
+            <NavDropdown label="Research" items={RESEARCH_ITEMS} />
             <NavDropdown label="About" items={ABOUT_ITEMS} />
           </div>
           <div className="nav-tools">
@@ -94,7 +93,7 @@ export default function App() {
         <Routes location={location}>
           <Route path="/" element={<Landing />} />
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/overview" element={<Overview />} />
+          <Route path="/overview" element={<Navigate to="/dashboard" replace />} />
           <Route path="/workflow" element={<Workflow />} />
           <Route path="/live" element={<LivePrediction />} />
           <Route path="/session" element={<SessionTrend />} />
@@ -106,8 +105,8 @@ export default function App() {
           <Route path="/methodology" element={<Methodology />} />
           {/* The research dossier was removed; its material now lives on
               Methodology, the run archive and the dashboard. Existing links and
-              bookmarks land on Overview rather than a blank page. */}
-          <Route path="/research" element={<Navigate to="/overview" replace />} />
+              bookmarks land on the dashboard rather than a blank page. */}
+          <Route path="/research" element={<Navigate to="/dashboard" replace />} />
           <Route path="/about" element={<About />} />
           <Route path="/bios" element={<Bios />} />
           <Route path="/faq" element={<Faq />} />

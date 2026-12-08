@@ -22,6 +22,16 @@ function MemberCard({ member }: { member: TeamMember }) {
           : "border-line hover:border-line-strong"
       }`}
     >
+      {member.photo && (
+        <img
+          src={member.photo}
+          alt={`Portrait of ${member.name}`}
+          width={400}
+          height={500}
+          loading="lazy"
+          className="mb-5 aspect-[4/5] w-full rounded-sm border border-line object-cover object-top"
+        />
+      )}
       <h3
         className={`font-card text-xl leading-snug font-semibold text-balance ${
           isPlaceholder ? "text-ink-2" : "text-ink"
@@ -127,7 +137,7 @@ export default function Bios() {
               />
             </Reveal>
 
-            <RevealGroup className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <RevealGroup className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {ADVISORS.map((m) => (
                 <RevealItem key={m.name}>
                   <MemberCard member={m} />

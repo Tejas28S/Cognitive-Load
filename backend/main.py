@@ -461,12 +461,23 @@ async def predict_upload_mat(
 
 _universal_predictors = {}
 
+# Cross-dataset bundle (Common Montage Space, trained on TU Berlin only). It is
+# served ONLY through the universal endpoint, so the existing binary / 3-class
+# endpoints, the model switch and /api/bundles are untouched. Registered only if
+# its folder exists.
+_UNIVERSAL_EXTRA = {"common": "serving_common"}
+_COMMON_AVAILABLE = os.path.isfile(os.path.join(_ROOT, "serving_common", "model_weights.pt"))
+
 
 def get_universal_predictor(version: str):
-    if version not in _BUNDLES:
+    if version == "common":
+        if not _COMMON_AVAILABLE:
+            raise HTTPException(status_code=503,
+                                detail="The cross-dataset (Common Montage Space) bundle is not installed.")
+    elif version not in _BUNDLES:
         raise HTTPException(status_code=400,
-                            detail="Invalid version. Use 'binary' or '3class'")
-    if version in bundle_errors:
+                            detail="Invalid version. Use 'binary', '3class', 'common' or 'auto'")
+    elif version in bundle_errors:
         raise HTTPException(
             status_code=503,
             detail=f"The '{version}' model bundle is not available: {bundle_errors[version]}",
@@ -476,6 +487,17 @@ def get_universal_predictor(version: str):
         from ingestion.pipeline import UniversalPredictor
         _universal_predictors[version] = UniversalPredictor(version=version)
     return _universal_predictors[version]
+
+
+# Refusals that mean "this montage / feature set does not match the full-montage
+# model", which the cross-dataset model may still be able to answer.
+_ROUTABLE_REFUSALS = {"insufficient_channel_coverage", "missing_required_features", "unfilled_features"}
+
+
+def _model_label(version):
+    return {"binary": "Full-montage model (TU Berlin, 2-class)",
+            "3class": "Full-montage model (TU Berlin, 3-class)",
+            "common": "Cross-dataset model (Common Montage Space, trained on TU Berlin)"}.get(version, version)
 
 
 @app.get("/api/predict/universal/datasets")
@@ -501,6 +523,7 @@ def universal_datasets():
         ],
         "supported_formats": [".csv", ".tsv", ".txt", ".mat", ".npz", ".npy",
                               ".edf", ".bdf"],
+        "cross_dataset_model_available": _COMMON_AVAILABLE,
     }
 
 
@@ -518,8 +541,6 @@ async def predict_universal(
     A refusal returns HTTP 422 with the same structured body the pipeline
     produces, including exactly which canonical fields could not be filled.
     """
-    predictor = get_universal_predictor(version)
-
     payload = []
     for f in files:
         payload.append({"content": await f.read(), "filename": f.filename})
@@ -529,20 +550,46 @@ async def predict_universal(
     _ensure_root_on_path()
     from ingestion.canonical import IngestionError
 
-    try:
-        result = predictor.predict(
-            payload, dataset=dataset, subject_id=subject_id,
-            max_windows=max_windows,
-        )
-    except IngestionError as exc:
-        raise HTTPException(
-            status_code=422,
-            detail={"message": str(exc), "error_code": "unreadable_input",
-                    **(exc.detail or {})},
-        )
-    except Exception as exc:
-        raise HTTPException(status_code=400,
-                            detail=f"Ingestion failed: {type(exc).__name__}: {exc}")
+    def run(v):
+        try:
+            return get_universal_predictor(v).predict(
+                payload, dataset=dataset, subject_id=subject_id,
+                max_windows=max_windows,
+            )
+        except IngestionError as exc:
+            raise HTTPException(
+                status_code=422,
+                detail={"message": str(exc), "error_code": "unreadable_input",
+                        **(exc.detail or {})},
+            )
+        except HTTPException:
+            raise
+        except Exception as exc:
+            raise HTTPException(status_code=400,
+                                detail=f"Ingestion failed: {type(exc).__name__}: {exc}")
+
+    if version == "auto":
+        # Full-montage model first (the reference model); if it refuses because the
+        # montage does not match, try the cross-dataset model. Each step is reported.
+        routing = []
+        result = run("binary")
+        routing.append({"model": "binary", "label": _model_label("binary"),
+                        "outcome": "refused" if result.get("refused") else "answered",
+                        "error_code": result.get("error_code"), "message": result.get("message")})
+        if result.get("refused") and result.get("error_code") in _ROUTABLE_REFUSALS and _COMMON_AVAILABLE:
+            first = result
+            result = run("common")
+            routing.append({"model": "common", "label": _model_label("common"),
+                            "outcome": "refused" if result.get("refused") else "answered",
+                            "error_code": result.get("error_code"), "message": result.get("message")})
+            result["full_montage_refusal"] = {k: first.get(k) for k in ("error_code", "message", "detail")}
+        result["routing"] = routing
+        result["model_used"] = None if result.get("refused") else routing[-1]["model"]
+        result["model_used_label"] = None if result.get("refused") else routing[-1]["label"]
+    else:
+        result = run(version)
+        result["model_used"] = None if result.get("refused") else version
+        result["model_used_label"] = None if result.get("refused") else _model_label(version)
 
     if result.get("refused"):
         # A refusal is a well-formed answer, not a server fault: 422 carries the

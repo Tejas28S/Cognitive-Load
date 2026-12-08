@@ -1,0 +1,64 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Arial","fontSize":"15px","primaryColor":"#e8f1fc","primaryBorderColor":"#257de0","primaryTextColor":"#191919","lineColor":"#4d4d4d","secondaryColor":"#fdeee5","tertiaryColor":"#f5f5f5","clusterBkg":"#fafafa","clusterBorder":"#9c9c9c","actorBkg":"#e8f1fc","actorBorder":"#257de0","noteBkgColor":"#fff7e0","noteBorderColor":"#f2a600"}}}%%
+classDiagram
+  direction LR
+  class FastAPIApp {
+    +GET /api/health
+    +GET /api/model/metrics
+    +POST /api/predict
+    +POST /api/predict/session
+    +POST /api/predict/upload
+    +POST /api/predict/upload_mat
+    +GET /api/runs/(run_id)/...
+  }
+  class ModelService {
+    -model : HybridCNNLSTM
+    -scaler : feature_scaler.pkl
+    +predict_single(features) dict
+    +predict_batch(features_list) list
+  }
+  class DataService {
+    +list_subjects() list
+    +get_session(subject_id, trial_id) dict
+    +get_window(subject_id, window_index) dict
+    +metrics() dict
+    +shap() dict
+    +attention() dict
+  }
+  class UploadService {
+    +validate_columns(columns) list
+    +preprocess(df) ndarray
+  }
+  class RunsService {
+    +list_runs() list
+    +get_run(run_id) dict
+    +experiments(run_id) list
+    +predictions(run_id, limit, offset) dict
+  }
+  class HybridCNNLSTM {
+    +eeg_encoder : ModalityMLP
+    +fnirs_encoder : ModalityMLP
+    +fusion : AttentionFusion
+    +head : Sequential
+    +forward(eeg, fnirs) logits
+    +attention_gates(eeg, fnirs) gates
+  }
+  class ModalityMLP {
+    +input_proj
+    +blocks : ResMLPBlock x2
+    +output_proj
+  }
+  class AttentionFusion {
+    +gate_eeg
+    +gate_fnirs
+    +forward(eeg, fnirs)
+    +gate_values(eeg, fnirs)
+  }
+  class ResMLPBlock
+  FastAPIApp --> ModelService
+  FastAPIApp --> DataService
+  FastAPIApp --> UploadService
+  FastAPIApp --> RunsService
+  ModelService *-- HybridCNNLSTM
+  HybridCNNLSTM *-- "2" ModalityMLP
+  HybridCNNLSTM *-- AttentionFusion
+  ModalityMLP *-- "2" ResMLPBlock

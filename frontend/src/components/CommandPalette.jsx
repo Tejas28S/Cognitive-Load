@@ -5,18 +5,17 @@ import { useTheme } from "../lib/theme";
 // ⌘K / Ctrl-K command palette: fuzzy-ish quick nav across every page plus a few
 // global actions (theme). Opens on the shortcut or the nav "⌘K" affordance.
 const PAGES = [
-  { to: "/", label: "Home", hint: "Landing page & project abstract" },
-  { to: "/dashboard", label: "Dashboard", hint: "The served binary model at a glance" },
-  { to: "/overview", label: "Overview", hint: "Headline result & summary" },
+  { to: "/", label: "Home", hint: "The project in brief" },
+  { to: "/dashboard", label: "Dashboard", hint: "The served model's results" },
+  { to: "/compare", label: "Model comparison", hint: "Four architectures, same protocol" },
+  { to: "/live", label: "Live prediction", hint: "Classify a held-out window" },
+  { to: "/session", label: "Session trend", hint: "Play back a subject's trials" },
+  { to: "/upload", label: "Upload data", hint: "Your own CSV, .mat or other dataset" },
   { to: "/workflow", label: "Workflow", hint: "The research pipeline, stage by stage" },
-  { to: "/live", label: "Live Prediction", hint: "Run a held-out window" },
-  { to: "/session", label: "Session Trend", hint: "Play back a subject's trials" },
-  { to: "/upload", label: "Upload Data", hint: "Predict on a features CSV" },
-  { to: "/insights", label: "Model Insights", hint: "Confusion, SHAP, attention" },
-  { to: "/evaluation", label: "Evaluation Metrics", hint: "Full metrics for one training run" },
-  { to: "/compare", label: "Model Comparison", hint: "5 architectures compared side-by-side" },
-  { to: "/methodology", label: "Methodology", hint: "Why LOSO ≠ fixed split" },
-  { to: "/about", label: "About", hint: "Motivation & working principles" },
+  { to: "/methodology", label: "Methodology", hint: "Why leave-one-subject-out" },
+  { to: "/insights", label: "Model insights", hint: "Confusion, SHAP, attention" },
+  { to: "/evaluation", label: "Evaluation", hint: "Full metrics for one training run" },
+  { to: "/about", label: "About", hint: "Why measure cognitive load" },
   { to: "/bios", label: "Team", hint: "Who built this" },
   { to: "/faq", label: "FAQ", hint: "Plain-language answers" },
 ];
